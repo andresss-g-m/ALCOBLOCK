@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import logo from "../img/Logo.png";
 import "./Login.css";
 
 function Login() {
@@ -31,9 +32,10 @@ function Login() {
                 {/* LOGO */}
                 <div className="logo-container">
                     <img
-                        src="/img/Logo.png"
+                        src= {logo}
                         alt="Logo ALCOBLOCK"
-                        className="logo"
+                        className="Logo.png"
+                        width="100"
                     />
                 </div>
 
