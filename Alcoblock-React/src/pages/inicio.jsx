@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import "./inicio.css";
 
@@ -9,6 +8,25 @@ function Inicio() {
   const [contactOpen, setContactOpen] = useState(false);
   const [contactType, setContactType] = useState("");
   const [contactStatus, setContactStatus] = useState("");
+
+  const solutionsRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        solutionsRef.current &&
+        !solutionsRef.current.contains(event.target)
+      ) {
+        setSolutionsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -80,11 +98,12 @@ function Inicio() {
 
           {/* Soluciones */}
           <div
+            ref={solutionsRef}
             className={`nav-item dropdown ${solutionsOpen ? "active" : ""}`}
             id="solutionsDropdown"
           >
             <button
-              className="nav-link dropdown-toggle"
+              className="nav-link"
               type="button"
               aria-expanded={solutionsOpen}
               aria-controls="newsDropdown"
@@ -144,30 +163,28 @@ function Inicio() {
           </a>
 
           {/* Iniciar sesión */}
-            <Link to="/Login" className="login-button">
+          <Link to="/Login" className="login-button" onClick={closeMenu}>
 
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <circle
-                        cx="12"
-                        cy="8"
-                        r="4"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                    />
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle
+                cx="12"
+                cy="8"
+                r="4"
+                stroke="currentColor"
+                strokeWidth="1.6"
+              />
 
-                    <path
-                        d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                    />
-             </svg>
+              <path
+                d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
 
             <span>Iniciar sesión</span>
 
-        </Link>
-
-
+          </Link>
 
         </nav>
       </header>
@@ -175,7 +192,7 @@ function Inicio() {
       {/* Contenido principal */}
       <main>
 
-    {/* Inicio */}
+        {/* Inicio */}
         <section className="hero" id="inicio">
 
           <div className="hero-content">
@@ -211,86 +228,6 @@ function Inicio() {
 
             <div className="hero-note">
               Gestión de conductores · Control · Seguridad operacional
-            </div>
-
-          </div>
-
-          {/* Panel informativo */}
-          <div className="hero-visual">
-
-            <div className="visual-header">
-
-              <div>
-                <span className="visual-caption">ALCOBLOCK</span>
-                <h2>Control operacional</h2>
-              </div>
-
-              <div className="visual-status">
-                Sistema de gestión
-              </div>
-
-            </div>
-
-            {/* Tarjeta principal */}
-            <div className="visual-main-card">
-
-              <div className="visual-icon">
-
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinejoin="round"
-                  />
-
-                  <path
-                    d="m8.5 12 2.3 2.3 4.7-5"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-
-              </div>
-
-              <h3>Seguridad antes de iniciar</h3>
-
-              <p>
-                Verificación y control de conductores
-                como parte de la operación.
-              </p>
-
-            </div>
-
-            {/* Tarjetas informativas */}
-            <div className="visual-cards">
-
-              <div className="visual-card">
-                <span>01</span>
-                <h4>Talento humano</h4>
-                <p>Información organizada</p>
-              </div>
-
-              <div className="visual-card">
-                <span>02</span>
-                <h4>Conductores</h4>
-                <p>Seguimiento y control</p>
-              </div>
-
-              <div className="visual-card">
-                <span>03</span>
-                <h4>Prevención</h4>
-                <p>Seguridad operacional</p>
-              </div>
-
-            </div>
-
-            {/* Estado informativo */}
-            <div className="visual-footer">
-              <span className="footer-dot"></span>
-              <span>Gestión centralizada de información</span>
             </div>
 
           </div>
@@ -752,7 +689,7 @@ function Inicio() {
 
       </main>
 
-    {/* Footer */}
+      {/* Footer */}
       <footer className="footer">
 
         <a href="#inicio" className="footer-logo">

@@ -12,16 +12,86 @@ function Login() {
     const [password, setPassword] = useState("");
 
     const [message, setMessage] = useState("");
+    const [loading, setLoading] = useState(false);
 
-    const handleSubmit = (e) => {
+    // Autenticación
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
         setMessage("");
+        setLoading(true);
 
-        // Aquí se conectará la autenticación del sistema.
-        console.log("Correo:", email);
-        console.log("Contraseña:", password);
-        console.log("Rol:", selectedRole);
+        try {
+
+            // Enviar credenciales al backend
+            const response = await fetch("http://localhost:3001/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    correo_login: email.trim(),
+                    password: password
+                })
+            });
+
+            // Obtener respuesta del servidor
+            const data = await response.json();
+
+            // Validar respuesta
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Correo o contraseña incorrectos."
+                );
+            }
+
+            // Obtener usuario
+            const usuario = data.user || data;
+
+            // Verificar usuario
+            if (!usuario || !usuario.id_rol) {
+                throw new Error("El servidor no devolvió un usuario válido.");
+            }
+
+            // Identificar rol
+            const rol = Number(usuario.id_rol);
+
+            // Validar tipo de acceso
+            if (selectedRole === "Administrador" && rol !== 1) {
+                throw new Error("Esta cuenta no tiene permisos de administrador.");
+            }
+
+            if (selectedRole === "Conductor" && rol !== 2) {
+                throw new Error("Esta cuenta no corresponde al tipo de usuario seleccionado.");
+            }
+
+            // Guardar sesión
+            localStorage.setItem(
+                "usuarioAlcoblock",
+                JSON.stringify(usuario)
+            );
+
+            // Redireccionar según el rol
+            if (rol === 1) {
+                window.location.href = "/SAdmin";
+            } else if (rol === 2) {
+                window.location.href = "/Conductor";
+            } else {
+                throw new Error("El rol de usuario no es válido.");
+            }
+
+        } catch (error) {
+
+            // Mostrar error
+            setMessage(
+                error.message || "No fue posible conectarse con el servidor."
+            );
+
+        } finally {
+
+            setLoading(false);
+
+        }
     };
 
     return (
@@ -32,7 +102,7 @@ function Login() {
                 {/* LOGO */}
                 <div className="logo-container">
                     <img
-                        src= {logo}
+                        src={logo}
                         alt="Logo ALCOBLOCK"
                         className="Logo.png"
                         width="100"
@@ -163,9 +233,13 @@ function Login() {
                     </div>
 
                     {/* BOTÓN */}
-                    <button type="submit" className="login-button">
-                        Iniciar sesión
-                        <i className="fas fa-arrow-right"></i>
+                    <button
+                        type="submit"
+                        className="login-button"
+                        disabled={loading}
+                    >
+                        {loading ? "Verificando..." : "Iniciar sesión"}
+                        {!loading && <i className="fas fa-arrow-right"></i>}
                     </button>
 
                     {/* REGISTRO */}
@@ -180,9 +254,9 @@ function Login() {
 
                 {/* PIE */}
                 <div className="login-footer">
-                    <span>ALCOBLOCK</span>
-                    <p>Sistema inteligente de gestión y control de flotas</p>
-                </div>
+            <span>ALCOBLOCK</span>
+            <p>Sistema inteligente de gestión y control de flotas</p>
+        </div>
 
             </div>
 

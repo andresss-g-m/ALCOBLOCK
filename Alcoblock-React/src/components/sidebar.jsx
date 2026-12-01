@@ -57,7 +57,7 @@ function Sidebar({ cambiarModulo, moduloActual }) {
                 ))}
 
                 <a
-                    href="login.html"
+                    href="../Login"
                     className="menu-item text-danger"
                 >
                     <i className="fas fa-sign-out-alt"></i>
