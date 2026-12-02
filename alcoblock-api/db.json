@@ -1,5 +1,4 @@
 {
- 
   "users": [
     {
       "id_usuario": 1,
@@ -8,7 +7,7 @@
       "id_sede": 1,
       "id_rol": 1,
       "correo_login": "usuario1@demo-alcoblock.com",
-      "password_hash": "REEMPLAZAR_POR_HASH_BCRYPT",
+      "password_hash": "$2b$12$iqq.aqBT9O32CmQ4iHwFIexRtTJOTx6PBbTiuHgPg9Z2TWKaZfi5y",
       "ult_acceso": "2026-11-21",
       "usu_estado": "activo",
       "bloqueado_hasta": null
@@ -19,8 +18,8 @@
       "id_empresa": 2,
       "id_sede": 2,
       "id_rol": 2,
-      "correo_login": "usuario2@demo-alcoblock.com",
-      "password_hash": "REEMPLAZAR_POR_HASH_BCRYPT",
+      "correo_login": "usuario2@demo-alcoblock.com", 
+      "password_hash": "$2b$12$5TmSzvZ0LjpssMBLzicpkecP3RgFCPg/Vp2jKAD3S8OqCIH/iG8Wm",
       "ult_acceso": "2026-11-22",
       "usu_estado": "activo",
       "bloqueado_hasta": null
@@ -32,7 +31,7 @@
       "id_sede": 3,
       "id_rol": 2,
       "correo_login": "usuario3@demo-alcoblock.com",
-      "password_hash": "REEMPLAZAR_POR_HASH_BCRYPT",
+      "password_hash": "$2b$12$aa7ucC3vNIi34ydEPpRr8.pDek1oleiqC2kANMI1ASYDIYwy7Tnye",
       "ult_acceso": "2026-11-23",
       "usu_estado": "activo",
       "bloqueado_hasta": null
@@ -44,7 +43,7 @@
       "id_sede": 4,
       "id_rol": 2,
       "correo_login": "usuario4@demo-alcoblock.com",
-      "password_hash": "REEMPLAZAR_POR_HASH_BCRYPT",
+      "password_hash": "$2b$12$UsShFXDg4DxC8mm9E/IIKO6mDZPQU.usDhGpFYhBKHJYi1RxU/U96",
       "ult_acceso": "2026-11-24",
       "usu_estado": "activo",
       "bloqueado_hasta": null
@@ -56,7 +55,7 @@
       "id_sede": 5,
       "id_rol": 2,
       "correo_login": "usuario5@demo-alcoblock.com",
-      "password_hash": "REEMPLAZAR_POR_HASH_BCRYPT",
+      "password_hash": "$2b$12$kvxg396FjA3eVEPyVHs4gO8Ny8BYMEOn/JWIsLfhtLvYMcdAk91Mq",
       "ult_acceso": "2026-11-25",
       "usu_estado": "activo",
       "bloqueado_hasta": null
@@ -193,7 +192,6 @@
       "emp_estado": "activo"
     }
   ],
-
   "reporte": [
     {
       "id_reporte": 1,
@@ -240,219 +238,217 @@
       "fecha_generacion": "2026-11-20 12:00:00",
       "archivo_url": "/reportes/reporte_5.pdf"
     }
-  ],         
-
+  ],
   "conductor": [
-      {
-        "id_conductor": 1,
-        "id_persona": 1,
-        "id_empresa": 1,
-        "id_sede": 1,
-        "estado": "activo"
-      },
-      {
-        "id_conductor": 2,
-        "id_persona": 2,
-        "id_empresa": 2,
-        "id_sede": 2,
-        "estado": "activo"
-      },
-      {
-        "id_conductor": 3,
-        "id_persona": 3,
-        "id_empresa": 3,
-        "id_sede": 3,
-        "estado": "activo"
-      },
-      {
-        "id_conductor": 4,
-        "id_persona": 4,
-        "id_empresa": 4,
-        "id_sede": 4,
-        "estado": "activo"
-      },
-      {
-        "id_conductor": 5,
-        "id_persona": 5,
-        "id_empresa": 5,
-        "id_sede": 5,
-        "estado": "activo"
-      }
-    ],
-    "documento_conductor": [
-      {
-        "id_documento_conductor": 1,
-        "id_conductor": 1,
-        "tipo_documento": "Cédula de ciudadanía",
-        "numero_identificacion": "1000000001",
-        "entidad_expedidora": "Registraduría Nacional",
-        "fecha_expedicion": "2020-01-10",
-        "fecha_vencimiento": null,
-        "archivo_url": "/documentos/conductor_1.pdf",
-        "estado": "vigente"
-      },
-      {
-        "id_documento_conductor": 2,
-        "id_conductor": 2,
-        "tipo_documento": "Cédula de ciudadanía",
-        "numero_identificacion": "1000000002",
-        "entidad_expedidora": "Registraduría Nacional",
-        "fecha_expedicion": "2020-01-10",
-        "fecha_vencimiento": null,
-        "archivo_url": "/documentos/conductor_2.pdf",
-        "estado": "vigente"
-      },
-      {
-        "id_documento_conductor": 3,
-        "id_conductor": 3,
-        "tipo_documento": "Cédula de ciudadanía",
-        "numero_identificacion": "1000000003",
-        "entidad_expedidora": "Registraduría Nacional",
-        "fecha_expedicion": "2020-01-10",
-        "fecha_vencimiento": null,
-        "archivo_url": "/documentos/conductor_3.pdf",
-        "estado": "vigente"
-      },
-      {
-        "id_documento_conductor": 4,
-        "id_conductor": 4,
-        "tipo_documento": "Cédula de ciudadanía",
-        "numero_identificacion": "1000000004",
-        "entidad_expedidora": "Registraduría Nacional",
-        "fecha_expedicion": "2020-01-10",
-        "fecha_vencimiento": null,
-        "archivo_url": "/documentos/conductor_4.pdf",
-        "estado": "vigente"
-      },
-      {
-        "id_documento_conductor": 5,
-        "id_conductor": 5,
-        "tipo_documento": "Cédula de ciudadanía",
-        "numero_identificacion": "1000000005",
-        "entidad_expedidora": "Registraduría Nacional",
-        "fecha_expedicion": "2020-01-10",
-        "fecha_vencimiento": null,
-        "archivo_url": "/documentos/conductor_5.pdf",
-        "estado": "vigente"
-      }
-    ],
-    "licencia": [
-      {
-        "id_licencia": 1,
-        "id_conductor": 1,
-        "numero_licencia": "LIC-DEMO-1001",
-        "categoria": "C2",
-        "fecha_expedicion": "2022-02-01",
-        "fecha_vencimiento": "2027-02-01",
-        "estado": "vigente"
-      },
-      {
-        "id_licencia": 2,
-        "id_conductor": 2,
-        "numero_licencia": "LIC-DEMO-1002",
-        "categoria": "C2",
-        "fecha_expedicion": "2022-02-01",
-        "fecha_vencimiento": "2027-02-01",
-        "estado": "vigente"
-      },
-      {
-        "id_licencia": 3,
-        "id_conductor": 3,
-        "numero_licencia": "LIC-DEMO-1003",
-        "categoria": "C2",
-        "fecha_expedicion": "2022-02-01",
-        "fecha_vencimiento": "2027-02-01",
-        "estado": "vigente"
-      },
-      {
-        "id_licencia": 4,
-        "id_conductor": 4,
-        "numero_licencia": "LIC-DEMO-1004",
-        "categoria": "C2",
-        "fecha_expedicion": "2022-02-01",
-        "fecha_vencimiento": "2027-02-01",
-        "estado": "vigente"
-      },
-      {
-        "id_licencia": 5,
-        "id_conductor": 5,
-        "numero_licencia": "LIC-DEMO-1005",
-        "categoria": "C2",
-        "fecha_expedicion": "2022-02-01",
-        "fecha_vencimiento": "2027-02-01",
-        "estado": "vigente"
-      }
-    ],
-    "vehiculo": [
-      {
-        "id_vehiculo": 1,
-        "id_empresa": 1,
-        "id_sede": 1,
-        "placa": "ABC01D",
-        "marca": "Chevrolet",
-        "modelo": "NPR",
-        "año": 2023,
-        "tipo_vehiculo": "Camión",
-        "numero_chasis": "CHASIS-DEMO-0001",
-        "color": "Blanco",
-        "estado": 1
-      },
-      {
-        "id_vehiculo": 2,
-        "id_empresa": 2,
-        "id_sede": 2,
-        "placa": "ABC02D",
-        "marca": "Chevrolet",
-        "modelo": "NPR",
-        "año": 2024,
-        "tipo_vehiculo": "Camión",
-        "numero_chasis": "CHASIS-DEMO-0002",
-        "color": "Blanco",
-        "estado": 1
-      },
-      {
-        "id_vehiculo": 3,
-        "id_empresa": 3,
-        "id_sede": 3,
-        "placa": "ABC03D",
-        "marca": "Chevrolet",
-        "modelo": "NPR",
-        "año": 2025,
-        "tipo_vehiculo": "Camión",
-        "numero_chasis": "CHASIS-DEMO-0003",
-        "color": "Blanco",
-        "estado": 1
-      },
-      {
-        "id_vehiculo": 4,
-        "id_empresa": 4,
-        "id_sede": 4,
-        "placa": "ABC04D",
-        "marca": "Chevrolet",
-        "modelo": "NPR",
-        "año": 2026,
-        "tipo_vehiculo": "Camión",
-        "numero_chasis": "CHASIS-DEMO-0004",
-        "color": "Blanco",
-        "estado": 1
-      },
-      {
-        "id_vehiculo": 5,
-        "id_empresa": 5,
-        "id_sede": 5,
-        "placa": "ABC05D",
-        "marca": "Chevrolet",
-        "modelo": "NPR",
-        "año": 2027,
-        "tipo_vehiculo": "Camión",
-        "numero_chasis": "CHASIS-DEMO-0005",
-        "color": "Blanco",
-        "estado": 1
-      }
-    ],
-
+    {
+      "id_conductor": 1,
+      "id_persona": 1,
+      "id_empresa": 1,
+      "id_sede": 1,
+      "estado": "activo"
+    },
+    {
+      "id_conductor": 2,
+      "id_persona": 2,
+      "id_empresa": 2,
+      "id_sede": 2,
+      "estado": "activo"
+    },
+    {
+      "id_conductor": 3,
+      "id_persona": 3,
+      "id_empresa": 3,
+      "id_sede": 3,
+      "estado": "activo"
+    },
+    {
+      "id_conductor": 4,
+      "id_persona": 4,
+      "id_empresa": 4,
+      "id_sede": 4,
+      "estado": "activo"
+    },
+    {
+      "id_conductor": 5,
+      "id_persona": 5,
+      "id_empresa": 5,
+      "id_sede": 5,
+      "estado": "activo"
+    }
+  ],
+  "documento_conductor": [
+    {
+      "id_documento_conductor": 1,
+      "id_conductor": 1,
+      "tipo_documento": "Cédula de ciudadanía",
+      "numero_identificacion": "1000000001",
+      "entidad_expedidora": "Registraduría Nacional",
+      "fecha_expedicion": "2020-01-10",
+      "fecha_vencimiento": null,
+      "archivo_url": "/documentos/conductor_1.pdf",
+      "estado": "vigente"
+    },
+    {
+      "id_documento_conductor": 2,
+      "id_conductor": 2,
+      "tipo_documento": "Cédula de ciudadanía",
+      "numero_identificacion": "1000000002",
+      "entidad_expedidora": "Registraduría Nacional",
+      "fecha_expedicion": "2020-01-10",
+      "fecha_vencimiento": null,
+      "archivo_url": "/documentos/conductor_2.pdf",
+      "estado": "vigente"
+    },
+    {
+      "id_documento_conductor": 3,
+      "id_conductor": 3,
+      "tipo_documento": "Cédula de ciudadanía",
+      "numero_identificacion": "1000000003",
+      "entidad_expedidora": "Registraduría Nacional",
+      "fecha_expedicion": "2020-01-10",
+      "fecha_vencimiento": null,
+      "archivo_url": "/documentos/conductor_3.pdf",
+      "estado": "vigente"
+    },
+    {
+      "id_documento_conductor": 4,
+      "id_conductor": 4,
+      "tipo_documento": "Cédula de ciudadanía",
+      "numero_identificacion": "1000000004",
+      "entidad_expedidora": "Registraduría Nacional",
+      "fecha_expedicion": "2020-01-10",
+      "fecha_vencimiento": null,
+      "archivo_url": "/documentos/conductor_4.pdf",
+      "estado": "vigente"
+    },
+    {
+      "id_documento_conductor": 5,
+      "id_conductor": 5,
+      "tipo_documento": "Cédula de ciudadanía",
+      "numero_identificacion": "1000000005",
+      "entidad_expedidora": "Registraduría Nacional",
+      "fecha_expedicion": "2020-01-10",
+      "fecha_vencimiento": null,
+      "archivo_url": "/documentos/conductor_5.pdf",
+      "estado": "vigente"
+    }
+  ],
+  "licencia": [
+    {
+      "id_licencia": 1,
+      "id_conductor": 1,
+      "numero_licencia": "LIC-DEMO-1001",
+      "categoria": "C2",
+      "fecha_expedicion": "2022-02-01",
+      "fecha_vencimiento": "2027-02-01",
+      "estado": "vigente"
+    },
+    {
+      "id_licencia": 2,
+      "id_conductor": 2,
+      "numero_licencia": "LIC-DEMO-1002",
+      "categoria": "C2",
+      "fecha_expedicion": "2022-02-01",
+      "fecha_vencimiento": "2027-02-01",
+      "estado": "vigente"
+    },
+    {
+      "id_licencia": 3,
+      "id_conductor": 3,
+      "numero_licencia": "LIC-DEMO-1003",
+      "categoria": "C2",
+      "fecha_expedicion": "2022-02-01",
+      "fecha_vencimiento": "2027-02-01",
+      "estado": "vigente"
+    },
+    {
+      "id_licencia": 4,
+      "id_conductor": 4,
+      "numero_licencia": "LIC-DEMO-1004",
+      "categoria": "C2",
+      "fecha_expedicion": "2022-02-01",
+      "fecha_vencimiento": "2027-02-01",
+      "estado": "vigente"
+    },
+    {
+      "id_licencia": 5,
+      "id_conductor": 5,
+      "numero_licencia": "LIC-DEMO-1005",
+      "categoria": "C2",
+      "fecha_expedicion": "2022-02-01",
+      "fecha_vencimiento": "2027-02-01",
+      "estado": "vigente"
+    }
+  ],
+  "vehiculo": [
+    {
+      "id_vehiculo": 1,
+      "id_empresa": 1,
+      "id_sede": 1,
+      "placa": "ABC01D",
+      "marca": "Chevrolet",
+      "modelo": "NPR",
+      "año": 2023,
+      "tipo_vehiculo": "Camión",
+      "numero_chasis": "CHASIS-DEMO-0001",
+      "color": "Blanco",
+      "estado": 1
+    },
+    {
+      "id_vehiculo": 2,
+      "id_empresa": 2,
+      "id_sede": 2,
+      "placa": "ABC02D",
+      "marca": "Chevrolet",
+      "modelo": "NPR",
+      "año": 2024,
+      "tipo_vehiculo": "Camión",
+      "numero_chasis": "CHASIS-DEMO-0002",
+      "color": "Blanco",
+      "estado": 1
+    },
+    {
+      "id_vehiculo": 3,
+      "id_empresa": 3,
+      "id_sede": 3,
+      "placa": "ABC03D",
+      "marca": "Chevrolet",
+      "modelo": "NPR",
+      "año": 2025,
+      "tipo_vehiculo": "Camión",
+      "numero_chasis": "CHASIS-DEMO-0003",
+      "color": "Blanco",
+      "estado": 1
+    },
+    {
+      "id_vehiculo": 4,
+      "id_empresa": 4,
+      "id_sede": 4,
+      "placa": "ABC04D",
+      "marca": "Chevrolet",
+      "modelo": "NPR",
+      "año": 2026,
+      "tipo_vehiculo": "Camión",
+      "numero_chasis": "CHASIS-DEMO-0004",
+      "color": "Blanco",
+      "estado": 1
+    },
+    {
+      "id_vehiculo": 5,
+      "id_empresa": 5,
+      "id_sede": 5,
+      "placa": "ABC05D",
+      "marca": "Chevrolet",
+      "modelo": "NPR",
+      "año": 2027,
+      "tipo_vehiculo": "Camión",
+      "numero_chasis": "CHASIS-DEMO-0005",
+      "color": "Blanco",
+      "estado": 1
+    }
+  ],
   "sede": [
-     {
+    {
       "id_Sede": 1,
       "Id_empresa": 1,
       "Id_Persona_Responsable": 1,
@@ -504,7 +500,7 @@
     }
   ],
   "actualizacion_firmware": [
-     {
+    {
       "id_Actualizacion": 1,
       "Id_Dispositivo": 1,
       "Actir_Version_nueva": "1.1.0",
@@ -551,7 +547,7 @@
     }
   ],
   "asignacion": [
-     {
+    {
       "id_Sede": 1,
       "Id_Conductor": 1,
       "Id_Vehiculo": 1,
@@ -592,7 +588,8 @@
       "Asing_estado": "activa"
     }
   ],
-  "dispositivo_alcoblock": [{
+  "dispositivo_alcoblock": [
+    {
       "Id_dispositivo_alc": 1,
       "Id_Dispositivo": 1,
       "Disal_señal": "estable",
@@ -637,8 +634,8 @@
       "Disal_Fech_Instal": "2026-01-15",
       "Disal_Estado": "activo"
     }
-],
-"mantenimiento_dispositivo": [
+  ],
+  "mantenimiento_dispositivo": [
     {
       "id_mantenimiento": 1,
       "id_dispositivo": 1,
@@ -694,8 +691,8 @@
       "estado": "finalizado",
       "prox_mantenimiento": "2027-04-15"
     }
-],
- "calibracion": [
+  ],
+  "calibracion": [
     {
       "id_calibracion": 1,
       "id_dispositivo": 1,
@@ -742,7 +739,7 @@
       "observ": "Calibración de prueba satisfactoria"
     }
   ],
-   "componente": [
+  "componente": [
     {
       "id_componente": 1,
       "id_mantenimiento": 1,
@@ -762,7 +759,7 @@
       "estado": "operativo"
     }
   ],
-   "configuracion_limites": [
+  "configuracion_limites": [
     {
       "id_configuracion": 1,
       "id_empresa": 1,
@@ -781,7 +778,7 @@
       "id_conductor": 1,
       "fecha_hora": "2026-11-11 07:30:00",
       "resultado": "Negativo",
-      "nivel_alcohol_mg_l": 0.0,
+      "nivel_alcohol_mg_l": 0,
       "ubicacion": "Bogotá, Colombia",
       "accion_tomada": "Habilito",
       "observaciones": "Prueba de demostración"
@@ -805,7 +802,7 @@
       "id_conductor": 3,
       "fecha_hora": "2026-11-13 07:30:00",
       "resultado": "Negativo",
-      "nivel_alcohol_mg_l": 0.0,
+      "nivel_alcohol_mg_l": 0,
       "ubicacion": "Bogotá, Colombia",
       "accion_tomada": "Habilito",
       "observaciones": "Prueba de demostración"
@@ -829,7 +826,7 @@
       "id_conductor": 5,
       "fecha_hora": "2026-11-15 07:30:00",
       "resultado": "Negativo",
-      "nivel_alcohol_mg_l": 0.0,
+      "nivel_alcohol_mg_l": 0,
       "ubicacion": "Bogotá, Colombia",
       "accion_tomada": "Habilito",
       "observaciones": "Prueba de demostración"
@@ -936,7 +933,7 @@
       "numero_reintento": 1,
       "fecha_hora": "2026-11-11 07:32:00",
       "resultado": "Negativo",
-      "nuvel_alcohol_mg_l": 0.0,
+      "nuvel_alcohol_mg_l": 0,
       "estado": "completado"
     },
     {
@@ -945,7 +942,7 @@
       "numero_reintento": 1,
       "fecha_hora": "2026-11-12 07:32:00",
       "resultado": "Negativo",
-      "nuvel_alcohol_mg_l": 0.0,
+      "nuvel_alcohol_mg_l": 0,
       "estado": "completado"
     },
     {
@@ -954,7 +951,7 @@
       "numero_reintento": 1,
       "fecha_hora": "2026-11-13 07:32:00",
       "resultado": "Negativo",
-      "nuvel_alcohol_mg_l": 0.0,
+      "nuvel_alcohol_mg_l": 0,
       "estado": "completado"
     },
     {
@@ -963,7 +960,7 @@
       "numero_reintento": 1,
       "fecha_hora": "2026-11-14 07:32:00",
       "resultado": "Negativo",
-      "nuvel_alcohol_mg_l": 0.0,
+      "nuvel_alcohol_mg_l": 0,
       "estado": "completado"
     },
     {
@@ -972,7 +969,7 @@
       "numero_reintento": 1,
       "fecha_hora": "2026-11-15 07:32:00",
       "resultado": "Negativo",
-      "nuvel_alcohol_mg_l": 0.0,
+      "nuvel_alcohol_mg_l": 0,
       "estado": "completado"
     }
   ],
@@ -1022,7 +1019,12 @@
       "motivo": "Nivel de alcohol superior al límite permitido",
       "estado": "no_aplica"
     }
+  ],
+  "sessions": [
+    {
+      "token": "89616673da0dd0b41df1eed3e8f8cfe62d8b86fe6b3d08e61cac2293bfb2c7bb",
+      "id_usuario": 1,
+      "creado_en": "2026-12-02T16:48:53.715Z"
+    }
   ]
 }
-
-

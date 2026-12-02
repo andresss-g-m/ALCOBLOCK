@@ -1,8 +1,6 @@
-
 import logo from "../img/Logo.png";
 
 function Sidebar({ cambiarModulo, moduloActual }) {
-
     const menu = [
         { nombre: "Dashboard", icono: "fas fa-chart-line" },
         { nombre: "Gestión Empresarial", icono: "fas fa-building" },
@@ -15,11 +13,37 @@ function Sidebar({ cambiarModulo, moduloActual }) {
         { nombre: "Configuración", icono: "fas fa-gear" }
     ];
 
+    async function cerrarSesion(e) {
+        e.preventDefault();
+
+        const token = localStorage.getItem("token");
+
+        try {
+            // Solicitar al backend que elimine la sesión de db.json
+            if (token) {
+                await fetch("http://localhost:3001/logout", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ token })
+                });
+            }
+        } catch (error) {
+            console.error("Error al cerrar sesión en el servidor:", error);
+        } finally {
+            // Borrar los datos de sesión del navegador
+            localStorage.removeItem("token");
+            localStorage.removeItem("usuarioAlcoblock");
+
+            // Redirigir al login
+            window.location.href = "/Login";
+        }
+    }
+
     return (
         <aside className="sidebar" aria-label="Menú principal">
-
             <div className="logo">
-
                 <img
                     src={logo}
                     alt="Logo de ALCOBLOCK"
@@ -29,13 +53,10 @@ function Sidebar({ cambiarModulo, moduloActual }) {
                 <p className="mt-2">
                     Seguridad Vial Inteligente
                 </p>
-
             </div>
 
             <nav>
-
                 {menu.map((item) => (
-
                     <a
                         href="#"
                         key={item.nombre}
@@ -47,25 +68,20 @@ function Sidebar({ cambiarModulo, moduloActual }) {
                             cambiarModulo(item.nombre);
                         }}
                     >
-
                         <i className={item.icono}></i>
-
                         {item.nombre}
-
                     </a>
-
                 ))}
 
                 <a
-                    href="../Login"
+                    href="/Login"
                     className="menu-item text-danger"
+                    onClick={cerrarSesion}
                 >
                     <i className="fas fa-sign-out-alt"></i>
                     Cerrar Sesión
                 </a>
-
             </nav>
-
         </aside>
     );
 }
