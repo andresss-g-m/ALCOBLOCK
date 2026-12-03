@@ -18,7 +18,7 @@
       "id_empresa": 2,
       "id_sede": 2,
       "id_rol": 2,
-      "correo_login": "usuario2@demo-alcoblock.com", 
+      "correo_login": "usuario2@demo-alcoblock.com",
       "password_hash": "$2b$12$5TmSzvZ0LjpssMBLzicpkecP3RgFCPg/Vp2jKAD3S8OqCIH/iG8Wm",
       "ult_acceso": "2026-11-22",
       "usu_estado": "activo",
@@ -1022,9 +1022,9 @@
   ],
   "sessions": [
     {
-      "token": "89616673da0dd0b41df1eed3e8f8cfe62d8b86fe6b3d08e61cac2293bfb2c7bb",
+      "token": "ee38c6ccb53944f6f9c37b80bb9be79db7f2f7de8df8c3700e146b5d71e1da02",
       "id_usuario": 1,
-      "creado_en": "2026-12-02T16:48:53.715Z"
+      "creado_en": "2026-12-03T01:46:17.325Z"
     }
   ]
 }

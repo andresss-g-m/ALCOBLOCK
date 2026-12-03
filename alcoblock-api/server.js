@@ -1,19 +1,22 @@
+
 const jsonServer = require("json-server");
 const bcrypt = require("bcryptjs");
 const path = require("path");
 const crypto = require("crypto");
 
+// Crear servidor y base de datos
 const server = jsonServer.create();
 const router = jsonServer.router(path.join(__dirname, "db.json"));
 
-// Crear la propiedad sessions si todavía no existe en db.json
+// Crear sesiones si no existen
 router.db.defaults({ sessions: [] }).write();
 
+// Configurar servidor
 server.use(jsonServer.defaults());
 server.use(jsonServer.bodyParser);
 
-// INICIAR SESIÓN
-server.post("/login", async (req, res) => {
+// Iniciar sesión
+async function iniciarSesion(req, res) {
     try {
         const { email, correo_login, password } = req.body || {};
 
@@ -21,12 +24,13 @@ server.post("/login", async (req, res) => {
             .trim()
             .toLowerCase();
 
-        if (!correo || !password) {
+        if (!correo || typeof password !== "string" || !password) {
             return res.status(400).json({
                 message: "Ingresa correo y contraseña."
             });
         }
 
+        // Buscar usuario
         const usuarios = router.db.get("users").value() || [];
 
         const usuario = usuarios.find(
@@ -39,6 +43,7 @@ server.post("/login", async (req, res) => {
             });
         }
 
+        // Verificar contraseña
         const contraseñaValida = await bcrypt.compare(
             password,
             usuario.password_hash
@@ -50,14 +55,14 @@ server.post("/login", async (req, res) => {
             });
         }
 
-        // No enviar el hash de la contraseña al frontend
+        // Proteger información del usuario
         const usuarioSeguro = { ...usuario };
         delete usuarioSeguro.password_hash;
 
-        // Generar un token aleatorio
+        // Crear token de sesión
         const token = crypto.randomBytes(32).toString("hex");
 
-        // Guardar la sesión en db.json
+        // Guardar sesión
         router.db.get("sessions").push({
             token,
             id_usuario: usuario.id_usuario,
@@ -71,31 +76,29 @@ server.post("/login", async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Error en el login:", error);
+        console.error("Error al iniciar sesión:", error);
 
         return res.status(500).json({
             message: "Error interno del servidor."
         });
     }
-});
+}
 
-// CERRAR SESIÓN
-server.post("/logout", (req, res) => {
+// Cerrar sesión
+function cerrarSesion(req, res) {
     try {
         const { token } = req.body || {};
 
-        if (!token) {
+        if (!token || typeof token !== "string") {
             return res.status(400).json({
-                message: "No se recibió el token."
+                message: "No se recibió un token válido."
             });
         }
 
-        const sesiones = router.db.get("sessions");
-        const sesion = sesiones.find({ token }).value();
-
-        if (sesion) {
-            sesiones.remove({ token }).write();
-        }
+        // Buscar y eliminar sesión
+        router.db.get("sessions")
+            .remove({ token })
+            .write();
 
         return res.status(200).json({
             message: "Sesión cerrada."
@@ -108,11 +111,30 @@ server.post("/logout", (req, res) => {
             message: "Error interno del servidor."
         });
     }
+}
+
+// Configurar rutas de autenticación
+server.post("/login", iniciarSesion);
+server.post("/api/login", iniciarSesion);
+
+server.post("/logout", cerrarSesion);
+server.post("/api/logout", cerrarSesion);
+
+// Proteger datos privados
+server.use((req, res, next) => {
+    if (/^\/(users|sessions)(\/|$)/i.test(req.path)) {
+        return res.status(404).json({
+            message: "Ruta no encontrada."
+        });
+    }
+
+    next();
 });
 
-// Rutas de JSON Server
+// Activar rutas de la base de datos
 server.use(router);
 
+// Iniciar servidor
 server.listen(3001, () => {
-    console.log("ALCOBLOCK API funcionando en http://localhost:3001");
+    console.log("Alcoblock API funcionando en http://localhost:3001");
 });
