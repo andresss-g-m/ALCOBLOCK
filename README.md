@@ -33,7 +33,7 @@ npm install
 Inicia el servidor:
 
 ```bash
-node start
+npm start
 ```
 
 El backend estará disponible en:
