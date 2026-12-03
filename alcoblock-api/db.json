@@ -1020,11 +1020,5 @@
       "estado": "no_aplica"
     }
   ],
-  "sessions": [
-    {
-      "token": "ee38c6ccb53944f6f9c37b80bb9be79db7f2f7de8df8c3700e146b5d71e1da02",
-      "id_usuario": 1,
-      "creado_en": "2026-12-03T01:46:17.325Z"
-    }
-  ]
+  "sessions": []
 }

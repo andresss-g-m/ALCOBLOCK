@@ -1,6 +1,10 @@
+
+import { useState } from "react";
 import logo from "../img/Logo.png";
 
 function Sidebar({ cambiarModulo, moduloActual }) {
+    const [cerrandoSesion, setCerrandoSesion] = useState(false);
+
     const menu = [
         { nombre: "Dashboard", icono: "fas fa-chart-line" },
         { nombre: "Gestión Empresarial", icono: "fas fa-building" },
@@ -13,26 +17,37 @@ function Sidebar({ cambiarModulo, moduloActual }) {
         { nombre: "Configuración", icono: "fas fa-gear" }
     ];
 
+    // Cerrar sesión
     async function cerrarSesion(e) {
         e.preventDefault();
+
+        if (cerrandoSesion) return;
+
+        setCerrandoSesion(true);
 
         const token = localStorage.getItem("token");
 
         try {
-            // Solicitar al backend que elimine la sesión de db.json
+            // Eliminar sesión del backend
             if (token) {
-                await fetch("http://localhost:3001/logout", {
+                const respuesta = await fetch("http://localhost:3001/logout", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify({ token })
                 });
+
+                if (!respuesta.ok) {
+                    throw new Error("No se pudo cerrar la sesión en el servidor.");
+                }
             }
+
         } catch (error) {
-            console.error("Error al cerrar sesión en el servidor:", error);
+            console.error("Error al cerrar sesión:", error);
+
         } finally {
-            // Borrar los datos de sesión del navegador
+            // Eliminar datos de sesión del navegador
             localStorage.removeItem("token");
             localStorage.removeItem("usuarioAlcoblock");
 
@@ -77,9 +92,10 @@ function Sidebar({ cambiarModulo, moduloActual }) {
                     href="/Login"
                     className="menu-item text-danger"
                     onClick={cerrarSesion}
+                    aria-disabled={cerrandoSesion}
                 >
                     <i className="fas fa-sign-out-alt"></i>
-                    Cerrar Sesión
+                    {cerrandoSesion ? "Cerrando sesión..." : "Cerrar Sesión"}
                 </a>
             </nav>
         </aside>

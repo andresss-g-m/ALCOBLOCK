@@ -59,10 +59,15 @@ async function iniciarSesion(req, res) {
         const usuarioSeguro = { ...usuario };
         delete usuarioSeguro.password_hash;
 
+        // Eliminar sesiones anteriores del usuario
+        router.db.get("sessions")
+            .remove({ id_usuario: usuario.id_usuario })
+            .write();
+
         // Crear token de sesión
         const token = crypto.randomBytes(32).toString("hex");
 
-        // Guardar sesión
+        // Guardar nueva sesión
         router.db.get("sessions").push({
             token,
             id_usuario: usuario.id_usuario,
@@ -95,13 +100,20 @@ function cerrarSesion(req, res) {
             });
         }
 
-        // Buscar y eliminar sesión
-        router.db.get("sessions")
-            .remove({ token })
-            .write();
+        // Eliminar sesión correspondiente al token
+        const sesiones = router.db.get("sessions");
+        const sesion = sesiones.find({ token }).value();
+
+        if (!sesion) {
+            return res.status(404).json({
+                message: "La sesión no existe o ya fue cerrada."
+            });
+        }
+
+        sesiones.remove({ token }).write();
 
         return res.status(200).json({
-            message: "Sesión cerrada."
+            message: "Sesión cerrada correctamente."
         });
 
     } catch (error) {
