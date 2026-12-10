@@ -71,6 +71,18 @@
       "ult_acceso": null,
       "usu_estado": "activo",
       "bloqueado_hasta": null
+    },
+    {
+      "id_usuario": 7,
+      "id_persona": 7,
+      "id_empresa": 3,
+      "id_sede": 3,
+      "id_rol": 2,
+      "correo_login": "sam2410@gmail.com",
+      "password_hash": "$2b$12$KEciE2Cy515S6.uWZAJOMOgZTwkidM7IOXGdcZVl/vDbdnI0Ob2T.",
+      "ult_acceso": null,
+      "usu_estado": "activo",
+      "bloqueado_hasta": null
     }
   ],
   "rol": [
@@ -149,6 +161,17 @@
       "apellidos": "Prueba",
       "fecha_nacimiento": null,
       "correo": "carlitos.prueba@test.com",
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_persona": 7,
+      "num_docum": null,
+      "tipo_docum": null,
+      "nomb": "samuel",
+      "apellidos": "mendez",
+      "fecha_nacimiento": null,
+      "correo": "sam2410@gmail.com",
       "telefono": null,
       "direccion": null
     }
@@ -303,6 +326,13 @@
       "id_persona": 6,
       "id_empresa": 2,
       "id_sede": 2,
+      "estado": "activo"
+    },
+    {
+      "id_conductor": 7,
+      "id_persona": 7,
+      "id_empresa": 3,
+      "id_sede": 3,
       "estado": "activo"
     }
   ],
@@ -1050,52 +1080,11 @@
       "estado": "no_aplica"
     }
   ],
-  "reporte": [
+  "sessions": [
     {
-      "id_reporte": 1,
-      "id_empresa": 1,
-      "id_usuario": 1,
-      "tipo_reporte": "Pruebas de alcoholemia",
-      "parametro": "Periodo: noviembre 2026",
-      "fecha_generacion": "2026-11-16 12:00:00",
-      "archivo_url": "/reportes/reporte_1.pdf"
-    },
-    {
-      "id_reporte": 2,
-      "id_empresa": 2,
-      "id_usuario": 2,
-      "tipo_reporte": "Pruebas de alcoholemia",
-      "parametro": "Periodo: noviembre 2026",
-      "fecha_generacion": "2026-11-17 12:00:00",
-      "archivo_url": "/reportes/reporte_2.pdf"
-    },
-    {
-      "id_reporte": 3,
-      "id_empresa": 3,
-      "id_usuario": 3,
-      "tipo_reporte": "Pruebas de alcoholemia",
-      "parametro": "Periodo: noviembre 2026",
-      "fecha_generacion": "2026-11-18 12:00:00",
-      "archivo_url": "/reportes/reporte_3.pdf"
-    },
-    {
-      "id_reporte": 4,
-      "id_empresa": 4,
-      "id_usuario": 4,
-      "tipo_reporte": "Pruebas de alcoholemia",
-      "parametro": "Periodo: noviembre 2026",
-      "fecha_generacion": "2026-11-19 12:00:00",
-      "archivo_url": "/reportes/reporte_4.pdf"
-    },
-    {
-      "id_reporte": 5,
-      "id_empresa": 5,
-      "id_usuario": 5,
-      "tipo_reporte": "Pruebas de alcoholemia",
-      "parametro": "Periodo: noviembre 2026",
-      "fecha_generacion": "2026-11-20 12:00:00",
-      "archivo_url": "/reportes/reporte_5.pdf"
+      "token": "5c48aaaa891350891e42bfbf96f3f1449efe9c85fa36b89a23db36c15d75f75f",
+      "id_usuario": 7,
+      "creado_en": "2026-12-10T22:07:28.644Z"
     }
   ]
-  "sessions": []
 }
