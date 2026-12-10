@@ -59,6 +59,30 @@
       "ult_acceso": "2026-11-25",
       "usu_estado": "activo",
       "bloqueado_hasta": null
+    },
+    {
+      "id_usuario": 6,
+      "id_persona": 6,
+      "id_empresa": 2,
+      "id_sede": 2,
+      "id_rol": 2,
+      "correo_login": "carlitos.prueba@test.com",
+      "password_hash": "$2b$12$cJNl1gDmI5QIY1dCaANS3ubtPi3mD/HojRpt6wpkYHO/K56Ba06Sy",
+      "ult_acceso": null,
+      "usu_estado": "activo",
+      "bloqueado_hasta": null
+    },
+    {
+      "id_usuario": 7,
+      "id_persona": 7,
+      "id_empresa": 3,
+      "id_sede": 3,
+      "id_rol": 2,
+      "correo_login": "sam2410@gmail.com",
+      "password_hash": "$2b$12$KEciE2Cy515S6.uWZAJOMOgZTwkidM7IOXGdcZVl/vDbdnI0Ob2T.",
+      "ult_acceso": null,
+      "usu_estado": "activo",
+      "bloqueado_hasta": null
     }
   ],
   "rol": [
@@ -128,6 +152,28 @@
       "correo": "persona5@demo-alcoblock.com",
       "telefono": 3000000005,
       "direccion": "Calle 15 # 20-5"
+    },
+    {
+      "id_persona": 6,
+      "num_docum": null,
+      "tipo_docum": null,
+      "nomb": "Carlos",
+      "apellidos": "Prueba",
+      "fecha_nacimiento": null,
+      "correo": "carlitos.prueba@test.com",
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_persona": 7,
+      "num_docum": null,
+      "tipo_docum": null,
+      "nomb": "samuel",
+      "apellidos": "mendez",
+      "fecha_nacimiento": null,
+      "correo": "sam2410@gmail.com",
+      "telefono": null,
+      "direccion": null
     }
   ],
   "empresa": [
@@ -273,6 +319,20 @@
       "id_persona": 5,
       "id_empresa": 5,
       "id_sede": 5,
+      "estado": "activo"
+    },
+    {
+      "id_conductor": 6,
+      "id_persona": 6,
+      "id_empresa": 2,
+      "id_sede": 2,
+      "estado": "activo"
+    },
+    {
+      "id_conductor": 7,
+      "id_persona": 7,
+      "id_empresa": 3,
+      "id_sede": 3,
       "estado": "activo"
     }
   ],
@@ -1020,5 +1080,11 @@
       "estado": "no_aplica"
     }
   ],
-  "sessions": []
+  "sessions": [
+    {
+      "token": "5c48aaaa891350891e42bfbf96f3f1449efe9c85fa36b89a23db36c15d75f75f",
+      "id_usuario": 7,
+      "creado_en": "2026-12-10T22:07:28.644Z"
+    }
+  ]
 }
