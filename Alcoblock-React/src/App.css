@@ -1,7 +1,4 @@
-
-/* =========================================
-   CONFIGURACIÓN GENERAL
-========================================= */
+/* Configuración general */
 
 :root {
     --primary: #005187;
@@ -10,32 +7,56 @@
     --bg: #f4f6f9;
     --text: #212529;
     --border: #dee2e6;
+
+    --font-main: Arial, Helvetica, sans-serif;
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+html {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    font-family: var(--font-main);
+    font-synthesis: none;
 }
 
 body {
+    width: 100%;
+    min-height: 100vh;
     background-color: var(--bg);
-    font-family: Arial, sans-serif;
+    font-family: var(--font-main);
     margin: 0;
+    padding: 0;
+    overflow-x: clip;
     color: var(--text);
 }
 
+#root {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    font-family: var(--font-main);
+}
 
-/* =========================================
-   CONTENEDOR PRINCIPAL
-========================================= */
+
+/* Contenedor principal */
 
 .app-container {
+    width: 100%;
     min-height: 100vh;
 }
 
 
-/* =========================================
-   BARRA LATERAL
-========================================= */
+/* Barra lateral */
 
 .sidebar {
     width: 260px;
@@ -97,20 +118,18 @@ body {
 }
 
 
-/* =========================================
-   CONTENIDO PRINCIPAL
-========================================= */
+/* Contenido principal */
 
 .main-content {
+    width: auto;
     margin-left: 260px;
     padding: 25px;
     min-height: 100vh;
+    overflow-x: clip;
 }
 
 
-/* =========================================
-   BARRA SUPERIOR
-========================================= */
+/* Barra superior */
 
 .topbar {
     background-color: white;
@@ -136,9 +155,7 @@ body {
 }
 
 
-/* =========================================
-   BUSCADOR
-========================================= */
+/* Buscador */
 
 .topbar input[type="search"] {
     max-width: 280px;
@@ -146,9 +163,7 @@ body {
 }
 
 
-/* =========================================
-   TARJETAS DE ESTADÍSTICAS
-========================================= */
+/* Tarjetas de estadísticas */
 
 .stat-card {
     background-color: white;
@@ -187,9 +202,7 @@ body {
 }
 
 
-/* =========================================
-   MÓDULOS
-========================================= */
+/* Módulos */
 
 .module {
     background-color: white;
@@ -212,9 +225,7 @@ body {
 }
 
 
-/* =========================================
-   BOTONES DE ICONOS
-========================================= */
+/* Botones de iconos */
 
 .icon-btn {
     border: none;
@@ -236,9 +247,7 @@ body {
 }
 
 
-/* =========================================
-   USUARIO
-========================================= */
+/* Usuario */
 
 .user {
     display: flex;
@@ -254,9 +263,7 @@ body {
 }
 
 
-/* =========================================
-   BOTONES BOOTSTRAP
-========================================= */
+/* Botones de bootstrap */
 
 .btn-primary {
     background: var(--primary);
@@ -272,9 +279,7 @@ body {
 }
 
 
-/* =========================================
-   LOGIN
-========================================= */
+/* Login */
 
 .login-container {
     background: white;
@@ -293,9 +298,7 @@ body {
 }
 
 
-/* =========================================
-   CAMPOS DEL LOGIN
-========================================= */
+/* Campos del login */
 
 .input-group-custom {
     position: relative;
@@ -329,9 +332,7 @@ body {
 }
 
 
-/* =========================================
-   CAMBIAR LOGIN / REGISTRO
-========================================= */
+/* Cambiar login o registro */
 
 .toggle-link {
     text-align: center;
@@ -351,9 +352,7 @@ body {
 }
 
 
-/* =========================================
-   MENSAJES
-========================================= */
+/* Mensajes */
 
 #message {
     padding: 10px;
@@ -363,9 +362,7 @@ body {
 }
 
 
-/* =========================================
-   CERRAR SESIÓN
-========================================= */
+/* Cerrar sesión */
 
 .logout-container {
     background-color: white;
@@ -399,9 +396,7 @@ body {
 }
 
 
-/* =========================================
-   RESPONSIVE - TABLET
-========================================= */
+/* Responsive - tablet */
 
 @media (max-width: 992px) {
 
@@ -417,9 +412,7 @@ body {
 }
 
 
-/* =========================================
-   RESPONSIVE - CELULAR
-========================================= */
+/* Responsive - celular */
 
 @media (max-width: 768px) {
 
@@ -449,6 +442,7 @@ body {
     }
 
     .main-content {
+        width: 100%;
         margin-left: 0;
         padding: 15px;
     }
@@ -476,9 +470,7 @@ body {
 }
 
 
-/* =========================================
-   RESPONSIVE - CELULARES PEQUEÑOS
-========================================= */
+/* Responsive - celulares pequeños */
 
 @media (max-width: 400px) {
 
@@ -491,6 +483,9 @@ body {
     }
 
 }
+
+
+/* Título del módulo */
 
 #tituloModulo {
     color: #005187;

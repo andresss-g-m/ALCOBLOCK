@@ -7,7 +7,7 @@
       "id_sede": 1,
       "id_rol": 1,
       "correo_login": "usuario1@demo-alcoblock.com",
-      "password_hash": "REEMPLAZAR_POR_HASH_BCRYPT",
+      "password_hash": "$2b$12$iqq.aqBT9O32CmQ4iHwFIexRtTJOTx6PBbTiuHgPg9Z2TWKaZfi5y",
       "ult_acceso": "2026-11-21",
       "usu_estado": "activo",
       "bloqueado_hasta": null
@@ -19,7 +19,7 @@
       "id_sede": 2,
       "id_rol": 2,
       "correo_login": "usuario2@demo-alcoblock.com",
-      "password_hash": "REEMPLAZAR_POR_HASH_BCRYPT",
+      "password_hash": "$2b$12$5TmSzvZ0LjpssMBLzicpkecP3RgFCPg/Vp2jKAD3S8OqCIH/iG8Wm",
       "ult_acceso": "2026-11-22",
       "usu_estado": "activo",
       "bloqueado_hasta": null
@@ -31,7 +31,7 @@
       "id_sede": 3,
       "id_rol": 2,
       "correo_login": "usuario3@demo-alcoblock.com",
-      "password_hash": "REEMPLAZAR_POR_HASH_BCRYPT",
+      "password_hash": "$2b$12$aa7ucC3vNIi34ydEPpRr8.pDek1oleiqC2kANMI1ASYDIYwy7Tnye",
       "ult_acceso": "2026-11-23",
       "usu_estado": "activo",
       "bloqueado_hasta": null
@@ -43,7 +43,7 @@
       "id_sede": 4,
       "id_rol": 2,
       "correo_login": "usuario4@demo-alcoblock.com",
-      "password_hash": "REEMPLAZAR_POR_HASH_BCRYPT",
+      "password_hash": "$2b$12$UsShFXDg4DxC8mm9E/IIKO6mDZPQU.usDhGpFYhBKHJYi1RxU/U96",
       "ult_acceso": "2026-11-24",
       "usu_estado": "activo",
       "bloqueado_hasta": null
@@ -55,7 +55,7 @@
       "id_sede": 5,
       "id_rol": 2,
       "correo_login": "usuario5@demo-alcoblock.com",
-      "password_hash": "REEMPLAZAR_POR_HASH_BCRYPT",
+      "password_hash": "$2b$12$kvxg396FjA3eVEPyVHs4gO8Ny8BYMEOn/JWIsLfhtLvYMcdAk91Mq",
       "ult_acceso": "2026-11-25",
       "usu_estado": "activo",
       "bloqueado_hasta": null
@@ -213,6 +213,53 @@
       "emp_dirrecion": "Carrera 15 # 15-20, Bogotá",
       "emp_fecha_registro": "2026-01-15",
       "emp_estado": "activo"
+    }
+  ],
+  "reporte": [
+    {
+      "id_reporte": 1,
+      "id_empresa": 1,
+      "id_usuario": 1,
+      "tipo_reporte": "Pruebas de alcoholemia",
+      "parametro": "Periodo: noviembre 2026",
+      "fecha_generacion": "2026-11-16 12:00:00",
+      "archivo_url": "/reportes/reporte_1.pdf"
+    },
+    {
+      "id_reporte": 2,
+      "id_empresa": 2,
+      "id_usuario": 2,
+      "tipo_reporte": "Pruebas de alcoholemia",
+      "parametro": "Periodo: noviembre 2026",
+      "fecha_generacion": "2026-11-17 12:00:00",
+      "archivo_url": "/reportes/reporte_2.pdf"
+    },
+    {
+      "id_reporte": 3,
+      "id_empresa": 3,
+      "id_usuario": 3,
+      "tipo_reporte": "Pruebas de alcoholemia",
+      "parametro": "Periodo: noviembre 2026",
+      "fecha_generacion": "2026-11-18 12:00:00",
+      "archivo_url": "/reportes/reporte_3.pdf"
+    },
+    {
+      "id_reporte": 4,
+      "id_empresa": 4,
+      "id_usuario": 4,
+      "tipo_reporte": "Pruebas de alcoholemia",
+      "parametro": "Periodo: noviembre 2026",
+      "fecha_generacion": "2026-11-19 12:00:00",
+      "archivo_url": "/reportes/reporte_4.pdf"
+    },
+    {
+      "id_reporte": 5,
+      "id_empresa": 5,
+      "id_usuario": 5,
+      "tipo_reporte": "Pruebas de alcoholemia",
+      "parametro": "Periodo: noviembre 2026",
+      "fecha_generacion": "2026-11-20 12:00:00",
+      "archivo_url": "/reportes/reporte_5.pdf"
     }
   ],
   "conductor": [
@@ -761,7 +808,7 @@
       "id_conductor": 1,
       "fecha_hora": "2026-11-11 07:30:00",
       "resultado": "Negativo",
-      "nivel_alcohol_mg_l": 0.0,
+      "nivel_alcohol_mg_l": 0,
       "ubicacion": "Bogotá, Colombia",
       "accion_tomada": "Habilito",
       "observaciones": "Prueba de demostración"
@@ -785,7 +832,7 @@
       "id_conductor": 3,
       "fecha_hora": "2026-11-13 07:30:00",
       "resultado": "Negativo",
-      "nivel_alcohol_mg_l": 0.0,
+      "nivel_alcohol_mg_l": 0,
       "ubicacion": "Bogotá, Colombia",
       "accion_tomada": "Habilito",
       "observaciones": "Prueba de demostración"
@@ -809,7 +856,7 @@
       "id_conductor": 5,
       "fecha_hora": "2026-11-15 07:30:00",
       "resultado": "Negativo",
-      "nivel_alcohol_mg_l": 0.0,
+      "nivel_alcohol_mg_l": 0,
       "ubicacion": "Bogotá, Colombia",
       "accion_tomada": "Habilito",
       "observaciones": "Prueba de demostración"
@@ -916,7 +963,7 @@
       "numero_reintento": 1,
       "fecha_hora": "2026-11-11 07:32:00",
       "resultado": "Negativo",
-      "nuvel_alcohol_mg_l": 0.0,
+      "nuvel_alcohol_mg_l": 0,
       "estado": "completado"
     },
     {
@@ -925,7 +972,7 @@
       "numero_reintento": 1,
       "fecha_hora": "2026-11-12 07:32:00",
       "resultado": "Negativo",
-      "nuvel_alcohol_mg_l": 0.0,
+      "nuvel_alcohol_mg_l": 0,
       "estado": "completado"
     },
     {
@@ -934,7 +981,7 @@
       "numero_reintento": 1,
       "fecha_hora": "2026-11-13 07:32:00",
       "resultado": "Negativo",
-      "nuvel_alcohol_mg_l": 0.0,
+      "nuvel_alcohol_mg_l": 0,
       "estado": "completado"
     },
     {
@@ -943,7 +990,7 @@
       "numero_reintento": 1,
       "fecha_hora": "2026-11-14 07:32:00",
       "resultado": "Negativo",
-      "nuvel_alcohol_mg_l": 0.0,
+      "nuvel_alcohol_mg_l": 0,
       "estado": "completado"
     },
     {
@@ -952,7 +999,7 @@
       "numero_reintento": 1,
       "fecha_hora": "2026-11-15 07:32:00",
       "resultado": "Negativo",
-      "nuvel_alcohol_mg_l": 0.0,
+      "nuvel_alcohol_mg_l": 0,
       "estado": "completado"
     }
   ],
@@ -1050,4 +1097,5 @@
       "archivo_url": "/reportes/reporte_5.pdf"
     }
   ]
+  "sessions": []
 }

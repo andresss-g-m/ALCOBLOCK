@@ -8,258 +8,14 @@ const crypto = require("crypto");
 const server = jsonServer.create();
 const router = jsonServer.router(path.join(__dirname, "db.json"));
 
-// Crear colecciones si no existen
-router.db.defaults({
-    sessions: [],
-    users: [],
-    persona: [],
-    conductor: [],
-    empresa: [],
-    sede: []
-}).write();
+// Crear sesiones si no existen
+router.db.defaults({ sessions: [] }).write();
 
 // Configurar servidor
 server.use(jsonServer.defaults());
 server.use(jsonServer.bodyParser);
 
-// Generar identificadores
-function siguienteId(coleccion, campo) {
-    const registros = router.db.get(coleccion).value() || [];
-
-    return registros.reduce((mayor, registro) => {
-        return Math.max(mayor, Number(registro[campo]) || 0);
-    }, 0) + 1;
-}
-
-// REGISTRO DE USUARIOS
-async function registrarUsuario(req, res) {
-    let idPersonaCreada = null;
-    let idUsuarioCreado = null;
-    let idConductorCreado = null;
-
-    try {
-        const {
-            nombre,
-            email,
-            password,
-            rol,
-            id_empresa,
-            id_sede
-        } = req.body || {};
-
-        const correo = typeof email === "string"
-            ? email.trim().toLowerCase()
-            : "";
-
-        const nombreCompleto = typeof nombre === "string"
-            ? nombre.trim()
-            : "";
-
-        const empresaId = Number(id_empresa);
-        const sedeId = Number(id_sede);
-
-        // Validar campos
-        if (
-            !nombreCompleto ||
-            !correo ||
-            !password ||
-            !rol ||
-            !id_empresa ||
-            !id_sede
-        ) {
-            return res.status(400).json({
-                message: "Todos los campos son obligatorios."
-            });
-        }
-
-        if (nombreCompleto.split(/\s+/).length < 2) {
-            return res.status(400).json({
-                message: "Ingresa tu nombre y al menos un apellido."
-            });
-        }
-
-        if (typeof password !== "string" || password.length < 6) {
-            return res.status(400).json({
-                message: "La contraseña debe tener mínimo 6 caracteres."
-            });
-        }
-
-        if (
-            !Number.isInteger(empresaId) ||
-            !Number.isInteger(sedeId) ||
-            empresaId <= 0 ||
-            sedeId <= 0
-        ) {
-            return res.status(400).json({
-                message: "La empresa o la sede seleccionada no es válida."
-            });
-        }
-
-        // Asignar identificador del rol
-        let idRol;
-
-        if (rol === "Administrador") {
-            idRol = 1;
-        } else if (
-            rol === "Operador" ||
-            rol === "Conductor" ||
-            rol === "Usuario"
-        ) {
-            idRol = 2;
-        } else {
-            return res.status(400).json({
-                message: "El rol seleccionado no es válido."
-            });
-        }
-
-        // Verificar empresa
-        const empresas = router.db.get("empresa").value() || [];
-
-        const empresa = empresas.find(
-            e => Number(e.id_empresa) === empresaId
-        );
-
-        if (!empresa) {
-            return res.status(400).json({
-                message: "La empresa seleccionada no existe."
-            });
-        }
-
-        // Verificar sede y su relación con la empresa
-        const sedes = router.db.get("sede").value() || [];
-
-        const sede = sedes.find(
-            s =>
-                Number(s.id_Sede) === sedeId &&
-                Number(s.Id_empresa) === empresaId
-        );
-
-        if (!sede) {
-            return res.status(400).json({
-                message: "La sede no pertenece a la empresa seleccionada."
-            });
-        }
-
-        // Verificar correo existente
-        const usuarios = router.db.get("users").value() || [];
-
-        const correoExiste = usuarios.some(
-            usuario =>
-                (usuario.correo_login || "").trim().toLowerCase() === correo
-        );
-
-        if (correoExiste) {
-            return res.status(409).json({
-                message: "Este correo ya está registrado."
-            });
-        }
-
-        // Separar nombre y apellidos
-        const partesNombre = nombreCompleto.split(/\s+/);
-        const primerNombre = partesNombre.shift();
-        const apellidos = partesNombre.join(" ");
-
-        // Encriptar contraseña
-        const passwordHash = await bcrypt.hash(password, 12);
-
-        // Crear persona
-        const idPersona = siguienteId("persona", "id_persona");
-
-        const nuevaPersona = {
-            id_persona: idPersona,
-            num_docum: null,
-            tipo_docum: null,
-            nomb: primerNombre,
-            apellidos: apellidos,
-            fecha_nacimiento: null,
-            correo: correo,
-            telefono: null,
-            direccion: null
-        };
-
-        router.db.get("persona")
-            .push(nuevaPersona)
-            .write();
-
-        idPersonaCreada = idPersona;
-
-        // Crear usuario
-        const idUsuario = siguienteId("users", "id_usuario");
-
-        const nuevoUsuario = {
-            id_usuario: idUsuario,
-            id_persona: idPersona,
-            id_empresa: empresaId,
-            id_sede: sedeId,
-            id_rol: idRol,
-            correo_login: correo,
-            password_hash: passwordHash,
-            ult_acceso: null,
-            usu_estado: "activo",
-            bloqueado_hasta: null
-        };
-
-        router.db.get("users")
-            .push(nuevoUsuario)
-            .write();
-
-        idUsuarioCreado = idUsuario;
-
-        // Crear conductor si el rol es Operador
-        if (idRol === 2) {
-            const idConductor = siguienteId("conductor", "id_conductor");
-
-            router.db.get("conductor")
-                .push({
-                    id_conductor: idConductor,
-                    id_persona: idPersona,
-                    id_empresa: empresaId,
-                    id_sede: sedeId,
-                    estado: "activo"
-                })
-                .write();
-
-            idConductorCreado = idConductor;
-        }
-
-        // Ocultar contraseña en la respuesta
-        const usuarioSeguro = { ...nuevoUsuario };
-        delete usuarioSeguro.password_hash;
-
-        return res.status(201).json({
-            message: "Cuenta creada correctamente.",
-            user: usuarioSeguro
-        });
-
-    } catch (error) {
-        console.error("Error al registrar usuario:", error);
-
-        // Eliminar registros si ocurre un error
-        if (idConductorCreado !== null) {
-            router.db.get("conductor")
-                .remove({ id_conductor: idConductorCreado })
-                .write();
-        }
-
-        if (idUsuarioCreado !== null) {
-            router.db.get("users")
-                .remove({ id_usuario: idUsuarioCreado })
-                .write();
-        }
-
-        if (idPersonaCreada !== null) {
-            router.db.get("persona")
-                .remove({ id_persona: idPersonaCreada })
-                .write();
-        }
-
-        return res.status(500).json({
-            message: "No fue posible completar el registro."
-        });
-    }
-}
-
-// INICIAR SESIÓN
+// Iniciar sesión
 async function iniciarSesion(req, res) {
     try {
         const { email, correo_login, password } = req.body || {};
@@ -274,6 +30,7 @@ async function iniciarSesion(req, res) {
             });
         }
 
+        // Buscar usuario
         const usuarios = router.db.get("users").value() || [];
 
         const usuario = usuarios.find(
@@ -286,6 +43,7 @@ async function iniciarSesion(req, res) {
             });
         }
 
+        // Verificar contraseña
         const contraseñaValida = await bcrypt.compare(
             password,
             usuario.password_hash
@@ -297,9 +55,11 @@ async function iniciarSesion(req, res) {
             });
         }
 
+        // Proteger información del usuario
         const usuarioSeguro = { ...usuario };
         delete usuarioSeguro.password_hash;
 
+        // Eliminar sesiones anteriores del usuario
         router.db.get("sessions")
             .remove({ id_usuario: usuario.id_usuario })
             .write();
@@ -327,7 +87,7 @@ async function iniciarSesion(req, res) {
     }
 }
 
-// CERRAR SESIÓN
+// Cerrar sesión
 function cerrarSesion(req, res) {
     try {
         const { token } = req.body || {};
@@ -338,6 +98,7 @@ function cerrarSesion(req, res) {
             });
         }
 
+        // Eliminar sesión correspondiente al token
         const sesiones = router.db.get("sessions");
         const sesion = sesiones.find({ token }).value();
 
@@ -362,17 +123,14 @@ function cerrarSesion(req, res) {
     }
 }
 
-// CONFIGURAR RUTAS
-server.post("/register", registrarUsuario);
-server.post("/api/register", registrarUsuario);
-
+// Configurar rutas de autenticación
 server.post("/login", iniciarSesion);
 server.post("/api/login", iniciarSesion);
 
 server.post("/logout", cerrarSesion);
 server.post("/api/logout", cerrarSesion);
 
-// PROTEGER DATOS PRIVADOS
+// Proteger datos privados
 server.use((req, res, next) => {
     if (/^\/(users|sessions)(\/|$)/i.test(req.path)) {
         return res.status(404).json({
@@ -383,10 +141,10 @@ server.use((req, res, next) => {
     next();
 });
 
-// ACTIVAR RUTAS DE LA BASE DE DATOS
+// Activar rutas de la base de datos
 server.use(router);
 
-// INICIAR SERVIDOR
+// Iniciar servidor
 server.listen(3001, () => {
     console.log("Alcoblock API funcionando en http://localhost:3001");
 });
