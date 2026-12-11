@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Accede al portal de Alcoblock.">
+
+    <title>Iniciar sesión | Alcoblock</title>
+
+    <link rel="icon" href="../assets/img/Ícono de alcoholímetro azul con lectura 0.0.png">
+
+    <link rel="stylesheet" href="../css/iniciar-sesion.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <div class="login-wrapper">
+
+            <!-- Navegación -->
+            <a href="../index.html" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Volver al sitio web</span>
+            </a>
+
+            <!-- Contenedor de acceso -->
+            <section class="login-container">
+
+                <!-- Encabezado -->
+                <header class="login-header">
+
+                    <a href="../index.html" class="login-logo">
+                        <img
+                            src="../assets/img/Ícono de alcoholímetro azul con lectura 0.0.png"
+                            alt="Logo de Alcoblock"
+                        >
+                        <span>ALCOBLOCK</span>
+                    </a>
+
+                    <div class="login-heading">
+                        <span class="section-label">PORTAL DE ACCESO</span>
+
+                        <h1>Bienvenido de nuevo</h1>
+
+                        <p>
+                            Ingresa tus datos para continuar en la plataforma.
+                        </p>
+                    </div>
+
+                </header>
+
+                <!-- Formulario -->
+                <form id="loginForm" class="login-form">
+
+                    <!-- Tipo de usuario -->
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Selecciona tu tipo de usuario
+                        </label>
+
+                        <div class="role-selector">
+
+                            <label class="role-option">
+
+                                <input
+                                    type="radio"
+                                    name="loginRole"
+                                    value="Conductor"
+                                    checked
+                                >
+
+                                <span class="role-card">
+
+                                    <span class="role-icon">
+                                        <i class="fa-solid fa-car-side"></i>
+                                    </span>
+
+                                    <span class="role-text">
+                                        <strong>Conductor</strong>
+                                        <small>Acceso de conductor</small>
+                                    </span>
+
+                                    <span class="role-indicator"></span>
+
+                                </span>
+
+                            </label>
+
+                            <label class="role-option">
+
+                                <input
+                                    type="radio"
+                                    name="loginRole"
+                                    value="Administrador"
+                                >
+
+                                <span class="role-card">
+
+                                    <span class="role-icon">
+                                        <i class="fa-solid fa-user-gear"></i>
+                                    </span>
+
+                                    <span class="role-text">
+                                        <strong>Administrador</strong>
+                                        <small>Gestión de la plataforma</small>
+                                    </span>
+
+                                    <span class="role-indicator"></span>
+
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Correo -->
+                    <div class="form-group">
+
+                        <label for="loginEmail" class="form-label">
+                            Correo electrónico
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-envelope input-icon"></i>
+
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                name="email"
+                                placeholder="nombre@empresa.com"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- Contraseña -->
+                    <div class="form-group">
+
+                        <label for="loginPassword" class="form-label">
+                            Contraseña
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock input-icon"></i>
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                name="password"
+                                placeholder="Ingresa tu contraseña"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="togglePassword"
+                                aria-label="Mostrar contraseña"
+                                aria-pressed="false"
+                            >
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Mensajes -->
+                    <div
+                        id="loginMessage"
+                        class="login-message"
+                        role="alert"
+                        aria-live="polite"
+                        hidden
+                    ></div>
+
+                    <!-- Botón -->
+                    <button
+                        type="submit"
+                        class="submit-button"
+                        id="loginButton"
+                    >
+                        <span id="buttonText">Iniciar sesión</span>
+                        <i class="fa-solid fa-arrow-right" id="buttonIcon"></i>
+                    </button>
+
+                    <!-- Registro -->
+                    <p class="register-link">
+                        ¿Aún no tienes una cuenta?
+                        <a href="registro.html">Crear una cuenta</a>
+                    </p>
+
+                </form>
+
+                <!-- Pie -->
+                <footer class="login-footer">
+
+                    <div class="footer-divider"></div>
+
+                    <div class="footer-content">
+                        <span>ALCOBLOCK</span>
+
+                        <p>
+                            Sistema inteligente de gestión y control de flotas.
+                        </p>
+                    </div>
+
+                </footer>
+
+            </section>
+
+            <!-- Información inferior -->
+            <div class="login-bottom">
+                <span>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Acceso a usuarios autorizados
+                </span>
+
+                <span>© 2026 Alcoblock</span>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="../js/login.js"></script>
+
+</body>
+</html>

@@ -1,105 +1,93 @@
 
-/* ==============================
-   CONFIGURACIÓN GENERAL
-============================== */
+/* Configuración general */
 
-* {
-    margin: 0;
-    padding: 0;
+.login-page,
+.login-page * {
     box-sizing: border-box;
 }
 
-body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: linear-gradient(135deg, #071a35, #0c2c50, #063d61);
-    min-height: 100vh;
-    color: #24364b;
-}
-
-/* ==============================
-   CONTENEDOR PRINCIPAL
-============================== */
+/* Contenedor principal */
 
 .login-page {
+    width: 100%;
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 25px 15px;
+    padding: 30px 15px;
+    background: #ffffff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #24364b;
 }
 
 .login-container {
     width: 100%;
     max-width: 430px;
-    background: #ffffff;
     padding: 35px 38px 25px;
-    border-radius: 22px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.30);
-    animation: appear 0.5s ease;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 12px 45px rgba(0, 0, 0, 0.13);
+    animation: aparecer 0.4s ease;
 }
 
-/* ==============================
-   LOGO
-============================== */
+/* Logo */
 
 .logo-container {
     display: flex;
     justify-content: center;
-    margin-bottom: 12px;
+    align-items: center;
+    margin-bottom: 25px;
 }
 
 .logo {
-    width: 50px;
-    height: 50px;
+    width: 90px;
+    height: 90px;
     object-fit: contain;
-    
 }
 
-/* ==============================
-   ENCABEZADO
-============================== */
+/* Encabezado */
 
 .login-heading {
     text-align: center;
-    margin-bottom: 28px;
+    margin-bottom: 32px;
 }
 
 .login-heading h1 {
-    font-size: 25px;
-    font-weight: 750;
-    color: #084b83;
     margin-bottom: 7px;
+    color: #084b83;
+    font-size: 25px;
+    font-weight: 700;
 }
 
 .login-heading p {
-    font-size: 13px;
+    margin: 0;
     color: #7b8a9c;
+    font-size: 13px;
 }
 
-/* ==============================
-   ETIQUETAS
-============================== */
+/* Etiquetas */
 
 .form-label {
-    font-size: 13px;
-    font-weight: 650;
-    color: #263e58;
+    display: block;
     margin-bottom: 9px;
+    color: #263e58;
+    font-size: 14px;
+    font-weight: 600;
 }
 
-/* ==============================
-   SELECTOR DE USUARIO
-============================== */
+/* Tipo de usuario */
 
 .role-selector {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
+    margin-bottom: 25px;
 }
 
 .role-option {
-    cursor: pointer;
+    display: block;
     margin: 0;
+    cursor: pointer;
 }
 
 .role-option input {
@@ -107,73 +95,74 @@ body {
 }
 
 .role-card {
+    min-height: 58px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 15px 8px;
-    border: 1.5px solid #dce5ee;
+    padding: 12px 8px;
+    border: 1px solid #dce5ee;
     border-radius: 12px;
-    color: #66788c;
     background: #f8fafc;
-    transition: all 0.25s ease;
+    color: #66788c;
+    transition: all 0.2s ease;
 }
 
 .role-card i {
-    font-size: 23px;
     color: #0879b9;
+    font-size: 21px;
 }
 
 .role-card strong {
     font-size: 12px;
-    font-weight: 650;
+    font-weight: 600;
 }
 
 .role-option input:checked + .role-card {
     border-color: #04b9d0;
     background: #e9faff;
     color: #07578a;
-    box-shadow: 0 0 0 2px rgba(4, 185, 208, 0.10);
 }
 
 .role-option:hover .role-card {
     border-color: #04b9d0;
 }
 
-/* ==============================
-   CAMPOS DE ENTRADA
-============================== */
+/* Campos de entrada */
 
 .input-group-custom {
     width: 100%;
+    margin-bottom: 22px;
 }
 
 .input-icon {
     position: relative;
     display: flex;
     align-items: center;
+    width: 100%;
 }
 
 .input-icon > i {
     position: absolute;
     left: 15px;
+    z-index: 2;
     color: #0789b9;
     font-size: 15px;
-    z-index: 2;
 }
 
 .input-icon .form-control,
 .input-icon .form-select {
+    width: 100%;
     height: 48px;
-    padding-left: 43px;
-    padding-right: 42px;
+    padding: 10px 43px;
     border: 1px solid #dce5ee;
     border-radius: 10px;
     background-color: #f8fafc;
-    font-size: 13px;
     color: #263e58;
+    font-size: 13px;
     box-shadow: none;
+    outline: none;
     transition: all 0.2s ease;
 }
 
@@ -188,34 +177,42 @@ body {
     color: #a2afbd;
 }
 
-/* ==============================
-   MOSTRAR CONTRASEÑA
-============================== */
+/* Contraseña */
 
 .password-toggle {
     position: absolute;
     right: 13px;
+    z-index: 3;
+    padding: 5px;
     border: none;
     background: transparent;
     color: #8393a4;
     cursor: pointer;
-    z-index: 3;
-    padding: 5px;
 }
 
 .password-toggle:hover {
     color: #0789b9;
 }
 
-/* ==============================
-   ENLACE DE REGISTRO
-============================== */
+/* Mensajes */
+
+.login-message {
+    margin: 12px 0;
+    padding: 10px;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #c62828;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Registro */
 
 .toggle-link {
-    text-align: center;
     margin-top: 21px;
-    font-size: 12px;
     color: #78899a;
+    font-size: 12px;
+    text-align: center;
 }
 
 .toggle-link span {
@@ -230,39 +227,35 @@ body {
     text-decoration: underline;
 }
 
-/* ==============================
-   PIE DE PÁGINA
-============================== */
+/* Pie de página */
 
 .login-footer {
-    border-top: 1px solid #edf0f4;
     margin-top: 25px;
     padding-top: 16px;
+    border-top: 1px solid #edf0f4;
     text-align: center;
 }
 
 .login-footer span {
+    color: #0879b9;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
-    color: #0879b9;
 }
 
 .login-footer p {
     margin-top: 5px;
     margin-bottom: 0;
-    font-size: 10px;
     color: #9aa7b5;
+    font-size: 10px;
 }
 
-/* ==============================
-   ANIMACIÓN
-============================== */
+/* Animación */
 
-@keyframes appear {
+@keyframes aparecer {
     from {
         opacity: 0;
-        transform: translateY(15px);
+        transform: translateY(12px);
     }
 
     to {
@@ -271,11 +264,12 @@ body {
     }
 }
 
-/* ==============================
-   RESPONSIVE
-============================== */
+/* Responsive */
 
 @media (max-width: 480px) {
+    .login-page {
+        padding: 20px 12px;
+    }
 
     .login-container {
         padding: 28px 23px 22px;
@@ -283,12 +277,29 @@ body {
     }
 
     .logo {
-        width: 100px;
-        height: 100px;
+        width: 80px;
+        height: 80px;
     }
 
     .login-heading h1 {
         font-size: 22px;
     }
 
+    .role-selector {
+        gap: 8px;
+    }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+    .login-container {
+        animation: none;
+    }
+
+    .role-card,
+    .login-button,
+    .btn-login {
+        transition: none;
+    }
 }

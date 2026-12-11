@@ -1,0 +1,392 @@
+
+/* Página equipo */
+
+/* Navegación */
+
+.equipo-active {
+    font-weight: 600;
+}
+
+.equipo-active::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    margin-left: 2px;
+    background: #111111;
+    border-radius: 50%;
+}
+
+/* Menú desplegable */
+
+.dropdown-menu.show {
+    display: block;
+}
+
+/* Presentación */
+
+.team-hero {
+    width: 100%;
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 90px 30px;
+    text-align: center;
+    background: #fafafa;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.team-hero-content {
+    width: 100%;
+    max-width: 850px;
+}
+
+.team-hero h1 {
+    margin-top: 22px;
+    color: #111111;
+    font-size: clamp(38px, 5vw, 54px);
+    font-weight: 500;
+    letter-spacing: -2px;
+    line-height: 1.2;
+}
+
+.team-hero h1 span {
+    display: block;
+    color: #111111;
+}
+
+.team-hero p {
+    max-width: 680px;
+    margin: 23px auto 30px;
+    color: #444444;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Botón principal */
+
+.primary-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px;
+    border: 1px solid #111111;
+    border-radius: 30px;
+    background: #111111;
+    color: #ffffff;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.primary-action:hover {
+    background: #333333;
+    transform: translateY(-2px);
+}
+
+/* Encabezados de sección */
+
+.team-section-heading {
+    max-width: 750px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.team-section-heading h2 {
+    margin-top: 18px;
+    color: #111111;
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -1.5px;
+    line-height: 1.25;
+}
+
+.team-section-heading h2 span {
+    color: #111111;
+}
+
+.team-section-heading p {
+    margin-top: 17px;
+    color: #444444;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Objetivo general */
+
+.team-objective-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 85px 30px;
+}
+
+.team-objective-card {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    align-items: start;
+    gap: 25px;
+    padding: 35px;
+    background: #fafafa;
+    border: 1px solid #e9e9e9;
+    border-radius: 12px;
+}
+
+.team-objective-number {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    color: #111111;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.team-objective-content h3 {
+    margin-bottom: 13px;
+    color: #111111;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.team-objective-content p {
+    color: #444444;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* Misión, visión y propósito */
+
+.team-values-section {
+    padding: 85px 30px;
+    background: #fafafa;
+    border-top: 1px solid #eeeeee;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.team-values-grid {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.team-value-card {
+    min-height: 270px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e9e9e9;
+    border-radius: 12px;
+    transition: border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.team-value-card:hover {
+    border-color: #cccccc;
+    transform: translateY(-3px);
+}
+
+.team-card-number {
+    color: #555555;
+    font-size: 12px;
+}
+
+.team-value-card h3 {
+    margin-top: 22px;
+    color: #111111;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.team-value-card p {
+    margin-top: 13px;
+    color: #444444;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Video */
+
+.team-video-section {
+    padding: 85px 30px;
+    text-align: center;
+}
+
+.team-video-wrapper {
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+    overflow: hidden;
+    background: #111111;
+    border: 1px solid #e9e9e9;
+    border-radius: 12px;
+}
+
+.team-video-wrapper video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Integrantes */
+
+.team-members-section {
+    padding: 85px 30px;
+    background: #fafafa;
+    border-top: 1px solid #eeeeee;
+}
+
+.team-members-grid {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.team-member-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e9e9e9;
+    border-radius: 12px;
+    transition: border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.team-member-card:hover {
+    border-color: #cccccc;
+    transform: translateY(-3px);
+}
+
+.team-member-photo {
+    width: 100%;
+    height: 270px;
+    overflow: hidden;
+    background: #f1f1f1;
+}
+
+.team-member-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.team-member-info {
+    padding: 25px;
+    text-align: center;
+}
+
+.team-member-info h3 {
+    color: #111111;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.team-member-info span {
+    display: block;
+    margin-top: 9px;
+    color: #555555;
+    font-size: 13px;
+}
+
+.team-member-info p {
+    margin-top: 14px;
+    color: #444444;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Tabletas */
+
+@media (max-width: 900px) {
+    .team-values-grid,
+    .team-members-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .team-hero {
+        min-height: 390px;
+    }
+
+    .team-objective-section,
+    .team-values-section,
+    .team-video-section,
+    .team-members-section {
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+}
+
+/* Móviles */
+
+@media (max-width: 600px) {
+    .team-hero {
+        min-height: auto;
+        padding: 75px 22px;
+    }
+
+    .team-hero h1 {
+        font-size: 36px;
+        letter-spacing: -1.5px;
+    }
+
+    .team-hero p {
+        font-size: 14px;
+    }
+
+    .team-section-heading h2 {
+        font-size: 30px;
+    }
+
+    .team-objective-section,
+    .team-values-section,
+    .team-video-section,
+    .team-members-section {
+        padding: 60px 22px;
+    }
+
+    .team-objective-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 25px;
+    }
+
+    .team-values-grid,
+    .team-members-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .team-value-card {
+        min-height: auto;
+        padding: 25px;
+    }
+
+    .team-member-photo {
+        height: 300px;
+    }
+
+    .team-video-wrapper {
+        max-width: 300px;
+    }
+}
+
+/* Transiciones */
+
+.team-value-card,
+.team-member-card {
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease,
+                transform 0.25s ease;
+}

@@ -1,0 +1,608 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Crea tu cuenta de conductor en Alcoblock.">
+
+    <title>Crear cuenta | Alcoblock</title>
+
+    <link rel="icon" href="../assets/img/Ícono de alcoholímetro azul con lectura 0.0.png">
+
+    <link rel="stylesheet" href="../css/registro.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <main class="register-page">
+
+        <div class="register-wrapper">
+
+            <!-- Navegación -->
+            <a href="iniciar-sesion.html" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Volver al inicio de sesión</span>
+            </a>
+
+
+            <!-- Contenedor de registro -->
+            <section class="register-container">
+
+                <!-- Encabezado -->
+                <header class="register-header">
+
+                    <a href="../index.html" class="register-logo">
+                        <img
+                            src="../assets/img/Ícono de alcoholímetro azul con lectura 0.0.png"
+                            alt="Logo de Alcoblock"
+                        >
+                        <span>ALCOBLOCK</span>
+                    </a>
+
+                    <div class="register-heading">
+
+                        <span class="section-label">REGISTRO DE USUARIO</span>
+
+                        <h1>Crea tu cuenta</h1>
+
+                        <p>
+                            Completa tus datos para formar parte de
+                            la plataforma ALCOBLOCK.
+                        </p>
+
+                    </div>
+
+                </header>
+
+
+                <!-- Formulario -->
+                <form id="registerForm" class="register-form">
+
+
+                    <!-- Información personal -->
+                    <div class="form-section">
+
+                        <div class="section-heading">
+                            <span class="section-number">01</span>
+
+                            <div>
+                                <h2>Información personal</h2>
+                                <p>Datos básicos de identificación y contacto.</p>
+                            </div>
+                        </div>
+
+
+                        <!-- Nombre completo -->
+                        <div class="form-group">
+
+                            <label for="nombre" class="form-label">
+                                Nombre completo
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-regular fa-user input-icon"></i>
+
+                                <input
+                                    type="text"
+                                    id="nombre"
+                                    name="nombre"
+                                    placeholder="Ingresa tu nombre completo"
+                                    autocomplete="name"
+                                    required
+                                >
+
+                            </div>
+
+                            <small class="input-help">
+                                Ejemplo: Juan Carlos Pérez
+                            </small>
+
+                        </div>
+
+
+                        <!-- Tipo y número de documento -->
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="tipoDocumento" class="form-label">
+                                    Tipo de documento
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fa-regular fa-id-card input-icon"></i>
+
+                                    <select
+                                        id="tipoDocumento"
+                                        name="tipoDocumento"
+                                        required
+                                    >
+                                        <option value="" disabled selected>
+                                            Selecciona una opción
+                                        </option>
+
+                                        <option value="CC">
+                                            Cédula de ciudadanía
+                                        </option>
+
+                                        <option value="CE">
+                                            Cédula de extranjería
+                                        </option>
+
+                                        <option value="PA">
+                                            Pasaporte
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="documento" class="form-label">
+                                    Número de documento
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fa-solid fa-hashtag input-icon"></i>
+
+                                    <input
+                                        type="text"
+                                        id="documento"
+                                        name="documento"
+                                        placeholder="Número de identificación"
+                                        autocomplete="off"
+                                        required
+                                    >
+
+                                </div>
+
+                                <small class="input-help">
+                                    Ejemplo: 1023456789
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Correo electrónico -->
+                        <div class="form-group">
+
+                            <label for="correo" class="form-label">
+                                Correo electrónico
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-regular fa-envelope input-icon"></i>
+
+                                <input
+                                    type="email"
+                                    id="correo"
+                                    name="correo"
+                                    placeholder="nombre@empresa.com"
+                                    autocomplete="email"
+                                    required
+                                >
+
+                            </div>
+
+                            <small class="input-help">
+                                Utiliza un correo electrónico válido.
+                            </small>
+
+                        </div>
+
+
+                        <!-- Teléfono -->
+                        <div class="form-group">
+
+                            <label for="telefono" class="form-label">
+                                Número de teléfono
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-phone input-icon"></i>
+
+                                <input
+                                    type="tel"
+                                    id="telefono"
+                                    name="telefono"
+                                    placeholder="Ingresa tu número de teléfono"
+                                    autocomplete="tel"
+                                    required
+                                >
+
+                            </div>
+
+                            <small class="input-help">
+                                Ejemplo: 3001234567
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Información laboral -->
+                    <div class="form-section">
+
+                        <div class="section-heading">
+                            <span class="section-number">02</span>
+
+                            <div>
+                                <h2>Información laboral</h2>
+                                <p>Datos relacionados con tu actividad.</p>
+                            </div>
+                        </div>
+
+
+                        <!-- Empresa -->
+                        <div class="form-group">
+
+                            <label for="empresa" class="form-label">
+                                Empresa
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-building input-icon"></i>
+
+                                <input
+                                    type="text"
+                                    id="empresa"
+                                    name="empresa"
+                                    placeholder="Nombre de la empresa"
+                                    required
+                                >
+
+                            </div>
+
+                            <small class="input-help">
+                                Ejemplo: Transportes ABC S.A.S.
+                            </small>
+
+                        </div>
+
+
+                        <!-- Cargo -->
+                        <div class="form-group">
+
+                            <label for="cargo" class="form-label">
+                                Tipo de usuario
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-car-side input-icon"></i>
+
+                                <input
+                                    type="text"
+                                    id="cargo"
+                                    name="cargo"
+                                    value="Conductor"
+                                    readonly
+                                >
+
+                                <i class="fa-solid fa-lock field-lock"></i>
+
+                            </div>
+
+                            <small class="input-help">
+                                Tu cuenta será registrada con el perfil de conductor.
+                            </small>
+
+                            <!--
+                                CONTROL A.9.1.1 - Política de control de acceso.
+
+                                El formulario identifica el perfil del usuario
+                                y representa el acceso según su función.
+
+                                CONTROL A.9.2.3 - Gestión de derechos de acceso privilegiado.
+
+                                El prototipo no ofrece la selección de perfiles
+                                administrativos durante el autorregistro.
+                            -->
+
+                        </div>
+
+                        <!--
+                            CONTROL A.9.2.1 - Registro de usuarios.
+
+                            Se contemplan datos de identificación y contacto
+                            para representar el proceso de registro individual.
+
+                            Nota: el documento establece el registro por parte
+                            de administradores. El autorregistro público de
+                            conductores debe documentarse como una modificación
+                            o excepción aprobada del procedimiento.
+                        -->
+
+                    </div>
+
+
+                    <!-- Seguridad de la cuenta -->
+                    <div class="form-section">
+
+                        <div class="section-heading">
+                            <span class="section-number">03</span>
+
+                            <div>
+                                <h2>Seguridad de la cuenta</h2>
+                                <p>Define las credenciales de acceso.</p>
+                            </div>
+                        </div>
+
+
+                        <!-- Contraseña -->
+                        <div class="form-group">
+
+                            <label for="registerPassword" class="form-label">
+                                Contraseña
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-lock input-icon"></i>
+
+                                <input
+                                    type="password"
+                                    id="registerPassword"
+                                    name="password"
+                                    placeholder="Crea una contraseña"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    id="togglePassword"
+                                    aria-label="Mostrar contraseña"
+                                    aria-pressed="false"
+                                >
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+
+                            </div>
+
+                            <small class="input-help">
+                                Utiliza al menos 8 caracteres.
+                            </small>
+
+                        </div>
+
+
+                        <!-- Confirmar contraseña -->
+                        <div class="form-group">
+
+                            <label for="confirmPassword" class="form-label">
+                                Confirmar contraseña
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-lock input-icon"></i>
+
+                                <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    name="confirmPassword"
+                                    placeholder="Confirma tu contraseña"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    id="toggleConfirmPassword"
+                                    aria-label="Mostrar contraseña"
+                                    aria-pressed="false"
+                                >
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+
+                            </div>
+
+                            <small class="input-help">
+                                Ambas contraseñas deben coincidir.
+                            </small>
+
+                        </div>
+
+                        <!--
+                            CONTROL A.9.4.3 - Sistema de gestión de contraseñas.
+
+                            Se consideran criterios de longitud mínima,
+                            ocultamiento visual y confirmación de contraseña.
+
+                            En una implementación real también se requieren
+                            mecanismos seguros de almacenamiento y protección
+                            de credenciales.
+                        -->
+
+                    </div>
+
+
+                    <!-- Términos y condiciones -->
+                    <div class="terms-section">
+
+                        <label class="terms-option">
+
+                            <input
+                                type="checkbox"
+                                id="acceptTerms"
+                                name="acceptTerms"
+                                required
+                            >
+
+                            <span class="terms-check">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+
+                            <span class="terms-text">
+                                He leído y acepto los
+                                <a href="#termsDetails">términos y condiciones</a>
+                                y la
+                                <a href="#privacyDetails">política de tratamiento
+                                de datos personales</a>.
+                            </span>
+
+                        </label>
+
+
+                        <details class="terms-details" id="termsDetails">
+
+                            <summary>
+                                Consultar términos y condiciones
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </summary>
+
+                            <div class="details-content">
+
+                                <h3>Términos y condiciones</h3>
+
+                                <p>
+                                    Al utilizar ALCOBLOCK, el usuario se compromete
+                                    a proporcionar información verídica y a hacer
+                                    un uso responsable de la plataforma.
+                                </p>
+
+                                <p>
+                                    Las funcionalidades disponibles dependerán
+                                    del perfil asignado a cada cuenta.
+                                </p>
+
+                            </div>
+
+                        </details>
+
+
+                        <details class="terms-details" id="privacyDetails">
+
+                            <summary>
+                                Consultar política de tratamiento de datos
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </summary>
+
+                            <div class="details-content">
+
+                                <h3>Tratamiento de datos personales</h3>
+
+                                <p>
+                                    La información proporcionada en el formulario
+                                    corresponde a datos de identificación y contacto.
+                                </p>
+
+                                <p>
+                                    En una implementación real, ALCOBLOCK deberá
+                                    contar con una política de tratamiento de datos
+                                    y la autorización correspondiente del titular.
+                                </p>
+
+                            </div>
+
+                        </details>
+
+
+                        <!--
+                            Consideración de protección de datos personales.
+
+                            La casilla representa la aceptación expresa de los
+                            términos dentro del prototipo.
+
+                            Una implementación real debe conservar evidencia
+                            de la autorización, su fecha y la versión del texto
+                            aceptado.
+                        -->
+
+                    </div>
+
+
+                    <!-- Mensajes -->
+                    <div
+                        id="registerMessage"
+                        class="register-message"
+                        role="alert"
+                        aria-live="polite"
+                        hidden
+                    ></div>
+
+
+                    <!-- Botón de registro -->
+                    <button
+                        type="submit"
+                        class="submit-button"
+                        id="registerButton"
+                    >
+                        <span>Crear cuenta</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+
+                    <!-- Enlace al inicio de sesión -->
+                    <p class="login-link">
+                        ¿Ya tienes una cuenta?
+                        <a href="iniciar-sesion.html">Inicia sesión</a>
+                    </p>
+
+                </form>
+
+
+                <!-- Pie de página -->
+                <footer class="register-footer">
+
+                    <div class="footer-divider"></div>
+
+                    <div class="footer-content">
+
+                        <span>ALCOBLOCK</span>
+
+                        <p>
+                            Sistema inteligente de gestión y control de flotas.
+                        </p>
+
+                    </div>
+
+                </footer>
+
+            </section>
+
+
+            <!-- Información inferior -->
+            <div class="register-bottom">
+
+                <span>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Registro de usuarios
+                </span>
+
+                <span>© 2026 Alcoblock</span>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="../js/registro.js" defer></script>
+
+</body>
+</html>

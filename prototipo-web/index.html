@@ -1,0 +1,658 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alcoblock - Inicio</title>
+
+    <!-- Recursos principales -->
+    <link rel="icon" href="./assets/img/Ícono de alcoholímetro azul con lectura 0.0.png">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <!-- Logo -->
+        <a href="#inicio" class="logo">
+            <img
+                src="./assets/img/Ícono de alcoholímetro azul con lectura 0.0.png"
+                alt="Alcoblock"
+                class="logo-image"
+            >
+            <span class="logo-text">Alcoblock</span>
+        </a>
+
+        <!-- Menú móvil -->
+        <button
+            class="hamburger"
+            id="hamburger"
+            type="button"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="navMenu"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Navegación principal -->
+        <nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
+
+            <!-- Inicio -->
+            <a href="#inicio" class="nav-link">
+                Inicio
+            </a>
+
+            <!-- Soluciones -->
+            <div class="nav-item dropdown" id="solutionsDropdown">
+
+                <button
+                    class="nav-link dropdown-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="newsDropdown"
+                >
+                    <span>Soluciones</span>
+
+                    <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="m6 9 6 6 6-6"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </button>
+
+                <!-- Opciones de soluciones -->
+                <div class="dropdown-menu" id="newsDropdown">
+
+                    <a href="#solucion">
+                        Nuestra solución
+                    </a>
+
+                    <a href="#funcionalidades">
+                        Funcionalidades
+                    </a>
+
+                    <a href="#seguridad">
+                        Seguridad operacional
+                    </a>
+
+                    <a href="#tecnologia">
+                        Tecnología integrada
+                    </a>
+
+                    <a href="#roles">
+                        Gestión de usuarios y roles
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Contacto -->
+            <a href="#contacto" class="nav-link">
+                Contacto
+            </a>
+
+            <!-- Nuestro equipo -->
+            <a href="pages/equipo.html" class="nav-link">
+                Nuestro equipo
+            </a>
+
+            <!-- Iniciar sesión -->
+            <a href="pages/iniciar-sesion.html" class="login-button">
+
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+
+                    <circle
+                        cx="12"
+                        cy="8"
+                        r="4"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                    />
+
+                    <path
+                        d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                    />
+
+                </svg>
+
+                <span>Iniciar sesión</span>
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Contenido principal -->
+    <main>
+
+        <!-- Inicio -->
+        <section class="hero" id="inicio">
+
+            <div class="hero-content">
+
+                <h1>
+                    <span>La seguridad de tus conductores,</span>
+                    <span>en un solo lugar.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Alcoblock es un sistema de información diseñado para
+                    gestionar el talento humano del sector transporte,
+                    facilitar el control de conductores y fortalecer
+                    la seguridad operacional mediante tecnología integrada.
+                </p>
+
+                <!-- Acciones principales -->
+                <div class="hero-actions">
+
+                    <a href="#solucion" class="primary-action">
+                        Conoce Alcoblock
+                    </a>
+
+                    <a href="#funcionalidades" class="secondary-action">
+                        Explorar funcionalidades
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Quiénes somos -->
+        <section class="about-section" id="nosotros">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    QUIÉNES SOMOS
+                </span>
+
+                <h2>
+                    <span>Tecnología para una gestión</span>
+                    <span>más organizada y segura.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="about-content">
+
+                <p>
+                    Alcoblock es una propuesta de sistema de información
+                    orientada al talento humano de empresas de transporte,
+                    especialmente a la administración y control de conductores
+                    de buses.
+                </p>
+
+                <p>
+                    Su propósito es centralizar la información, facilitar
+                    los procesos administrativos y aportar herramientas
+                    tecnológicas que contribuyan a la prevención de riesgos
+                    durante la operación.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Nuestra solución -->
+        <section class="solution-section" id="solucion">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    NUESTRA SOLUCIÓN
+                </span>
+
+                <h2>
+                    <span>Todo lo relacionado con tus conductores,</span>
+                    <span>organizado en un mismo sistema.</span>
+                </h2>
+
+                <p>
+                    Una plataforma que conecta la gestión de información
+                    del personal con herramientas enfocadas en la
+                    seguridad y el control operacional.
+                </p>
+
+            </div>
+
+
+            <!-- Funcionalidades del sistema -->
+            <div class="solution-grid">
+
+                <!-- Gestión de conductores -->
+                <article class="solution-card" id="funcionalidades">
+
+                    <span class="card-number">01</span>
+
+                    <h3>Gestión de conductores</h3>
+
+                    <p>
+                        Consulta, registro y administración de la
+                        información de los conductores de la empresa,
+                        facilitando el acceso y control de sus datos.
+                    </p>
+
+                </article>
+
+
+                <!-- Gestión de usuarios -->
+                <article class="solution-card" id="roles">
+
+                    <span class="card-number">02</span>
+
+                    <h3>Gestión de usuarios y roles</h3>
+
+                    <p>
+                        Organización de accesos para administradores
+                        de empresas y superadministradores, de acuerdo
+                        con sus responsabilidades dentro del sistema.
+                    </p>
+
+                </article>
+
+
+                <!-- Información centralizada -->
+                <article class="solution-card" id="tecnologia">
+
+                    <span class="card-number">03</span>
+
+                    <h3>Información centralizada</h3>
+
+                    <p>
+                        Un espacio digital para mantener organizada
+                        la información del talento humano y facilitar
+                        los procesos de consulta y administración.
+                    </p>
+
+                </article>
+
+
+                <!-- Seguridad operacional -->
+                <article class="solution-card" id="seguridad">
+
+                    <span class="card-number">04</span>
+
+                    <h3>Seguridad operacional</h3>
+
+                    <p>
+                        Integración de un alcoholímetro que permite
+                        realizar verificaciones de alcohol antes del
+                        encendido del bus, como medida preventiva.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Alcoholímetro -->
+        <section class="safety-section">
+
+            <div class="safety-content">
+
+                <span class="section-label">
+                    TECNOLOGÍA PREVENTIVA
+                </span>
+
+                <h2>
+                    <span>Una decisión antes de arrancar</span>
+                    <span>puede marcar la diferencia.</span>
+                </h2>
+
+                <p>
+                    Alcoblock contempla la integración de un alcoholímetro
+                    conectado al sistema de encendido del vehículo.
+                    Si se detecta alcohol por encima del nivel establecido,
+                    el mecanismo impide el encendido del bus, contribuyendo
+                    a prevenir situaciones de riesgo.
+                </p>
+
+                <a href="#contacto" class="safety-link">
+                    Conoce nuestro enfoque
+                </a>
+
+            </div>
+
+
+            <!-- Gráfico de seguridad -->
+            <div class="safety-graphic">
+
+                <div class="safety-circle">
+
+                    <div class="safety-inner">
+
+                        <svg viewBox="0 0 24 24" fill="none">
+
+                            <path
+                                d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linejoin="round"
+                            />
+
+                            <path
+                                d="m8.5 12 2.3 2.3 4.7-5"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+
+                        </svg>
+
+                        <span>PREVENCIÓN</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="safety-caption">
+
+                    <span class="safety-dot"></span>
+
+                    <span>
+                        Verificación previa a la operación
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Contacto -->
+        <section class="contact-section" id="contacto">
+
+            <h2>
+                <span>Una nueva forma de gestionar</span>
+                <span>la seguridad de tus conductores.</span>
+            </h2>
+
+            <p>
+                Conoce cómo Alcoblock integra la gestión de talento humano
+                y la tecnología preventiva en una sola propuesta.
+            </p>
+
+            <button type="button" class="primary-action" id="openContactModal">
+                Contáctanos
+            </button>
+
+        </section>
+
+
+        <!-- Modal de contacto -->
+        <div class="contact-modal" id="contactModal" aria-hidden="true">
+
+            <div class="contact-modal-overlay" id="closeContactOverlay"></div>
+
+            <div
+                class="contact-modal-content"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="contactModalTitle"
+            >
+
+                <!-- Cerrar modal -->
+                <button
+                    type="button"
+                    class="contact-modal-close"
+                    id="closeContactModal"
+                    aria-label="Cerrar formulario"
+                >
+                    &times;
+                </button>
+
+
+                <!-- Encabezado del formulario -->
+                <div class="contact-modal-header">
+
+                    <span class="contact-modal-label">HABLEMOS</span>
+
+                    <h2 id="contactModalTitle">Conecta con Alcoblock</h2>
+
+                    <p>
+                        Cuéntanos qué necesitas. Nuestro equipo recibirá
+                        tu mensaje y podrá ponerse en contacto contigo.
+                    </p>
+
+                </div>
+
+
+                <!-- Formulario de contacto -->
+                <form id="contactForm">
+
+                    <!-- Tipo de contacto -->
+                    <div class="contact-form-group">
+
+                        <label for="contactType">
+                            ¿Cómo te contactamos?
+                        </label>
+
+                        <select id="contactType" name="tipo_contacto" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="Empresa">Represento una empresa</option>
+                            <option value="Persona">Soy una persona particular</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- Datos personales -->
+                    <div class="contact-form-grid">
+
+                        <div class="contact-form-group">
+
+                            <label for="contactName">
+                                Nombre completo
+                            </label>
+
+                            <input
+                                type="text"
+                                id="contactName"
+                                name="nombre"
+                                placeholder="Tu nombre"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Datos de empresa -->
+                        <div class="contact-form-group" id="companyField" hidden>
+
+                            <label for="contactCompany">
+                                Nombre de la empresa
+                            </label>
+
+                            <input
+                                type="text"
+                                id="contactCompany"
+                                name="empresa"
+                                placeholder="Nombre de tu empresa"
+                            >
+
+                        </div>
+
+
+                        <div class="contact-form-group">
+
+                            <label for="contactEmail">
+                                Correo electrónico
+                            </label>
+
+                            <input
+                                type="email"
+                                id="contactEmail"
+                                name="email"
+                                placeholder="correo@ejemplo.com"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="contact-form-group">
+
+                            <label for="contactPhone">
+                                Teléfono
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="contactPhone"
+                                name="telefono"
+                                placeholder="Tu número de contacto"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Motivo del contacto -->
+                    <div class="contact-form-group">
+
+                        <label for="contactSubject">
+                            Motivo del contacto
+                        </label>
+
+                        <select id="contactSubject" name="motivo" required>
+                            <option value="">Selecciona un motivo</option>
+                            <option value="Solicitar información">Solicitar información</option>
+                            <option value="Solicitar una demostración">Solicitar una demostración</option>
+                            <option value="Interés empresarial">Interés empresarial</option>
+                            <option value="Alianzas y colaboraciones">Alianzas y colaboraciones</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- Mensaje -->
+                    <div class="contact-form-group">
+
+                        <label for="contactMessage">
+                            Mensaje
+                        </label>
+
+                        <textarea
+                            id="contactMessage"
+                            name="mensaje"
+                            rows="4"
+                            placeholder="Cuéntanos cómo podemos ayudarte..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- Protección antispam -->
+                    <input
+                        type="text"
+                        name="_honey"
+                        class="contact-honey"
+                        tabindex="-1"
+                        autocomplete="off"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="_subject"
+                        value="Nuevo mensaje de contacto - Alcoblock"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="_template"
+                        value="table"
+                    >
+
+
+                    <!-- Envío del formulario -->
+                    <button
+                        type="submit"
+                        class="contact-submit"
+                        id="contactSubmit"
+                    >
+                        Enviar mensaje
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+
+                    <!-- Estado del formulario -->
+                    <p
+                        class="contact-form-status"
+                        id="contactStatus"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+
+                    <!-- Aviso de privacidad -->
+                    <p class="contact-privacy">
+                        Tu información será utilizada únicamente para atender
+                        tu solicitud de contacto.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <a href="#inicio" class="footer-logo">
+            Alcoblock
+        </a>
+
+        <p>
+            Sistema de información para la gestión de talento humano
+            y seguridad operacional.
+        </p>
+
+        <span class="copyright">
+            © 2026 Alcoblock. Todos los derechos reservados.
+        </span>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="./js/script.js"></script>
+
+</body>
+
+</html>

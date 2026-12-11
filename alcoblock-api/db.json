@@ -83,6 +83,18 @@
       "ult_acceso": null,
       "usu_estado": "activo",
       "bloqueado_hasta": null
+    },
+    {
+      "id_usuario": 8,
+      "id_persona": 8,
+      "id_empresa": 1,
+      "id_sede": 1,
+      "id_rol": 2,
+      "correo_login": "juanito@gmail.com",
+      "password_hash": "$2b$12$WwX8/i0OaikDy8g7RNVF5ui1cjs8FNzYE0K7UbMBWHNTw2a9S6ar.",
+      "ult_acceso": null,
+      "usu_estado": "activo",
+      "bloqueado_hasta": null
     }
   ],
   "rol": [
@@ -172,6 +184,17 @@
       "apellidos": "mendez",
       "fecha_nacimiento": null,
       "correo": "sam2410@gmail.com",
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_persona": 8,
+      "num_docum": null,
+      "tipo_docum": null,
+      "nomb": "juanito",
+      "apellidos": "alimaña",
+      "fecha_nacimiento": null,
+      "correo": "juanito@gmail.com",
       "telefono": null,
       "direccion": null
     }
@@ -333,6 +356,13 @@
       "id_persona": 7,
       "id_empresa": 3,
       "id_sede": 3,
+      "estado": "activo"
+    },
+    {
+      "id_conductor": 8,
+      "id_persona": 8,
+      "id_empresa": 1,
+      "id_sede": 1,
       "estado": "activo"
     }
   ],
@@ -1080,11 +1110,5 @@
       "estado": "no_aplica"
     }
   ],
-  "sessions": [
-    {
-      "token": "5c48aaaa891350891e42bfbf96f3f1449efe9c85fa36b89a23db36c15d75f75f",
-      "id_usuario": 7,
-      "creado_en": "2026-12-10T22:07:28.644Z"
-    }
-  ]
+  "sessions": []
 }

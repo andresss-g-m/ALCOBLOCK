@@ -1,0 +1,1228 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alcoblock - Panel administrativo</title>
+  <link rel="icon" href="assets/img/Ícono de alcoholímetro azul con lectura 0.0.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      padding-top: 88px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fff;
+      color: #111;
+      font-weight: 400;
+    }
+
+    h1, h2, h3, h4, p, span, a, button, input, select, td, th {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 400;
+    }
+
+    .navbar {
+      width: 100%;
+      height: 88px;
+      padding: 0 4.5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #111;
+      flex-shrink: 0;
+    }
+
+    .logo-image {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-size: 29px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: #171717;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 20px;
+      height: 100%;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 400;
+      text-decoration: none;
+      color: #111;
+      background: none;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      opacity: .65;
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #eaf3fb;
+      color: #1769aa;
+      display: grid;
+      place-items: center;
+      font-weight: 400;
+    }
+
+    .container {
+      width: 91%;
+      max-width: 1500px;
+      margin: 32px auto 60px;
+    }
+
+    .page-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: 27px;
+      font-weight: 400;
+      letter-spacing: -.5px;
+    }
+
+    .subtitle {
+      margin-top: 7px;
+      color: #777;
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .button {
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #222;
+      border-radius: 7px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .button:hover {
+      background: #f7f7f7;
+    }
+
+    .button.primary {
+      background: #1769aa;
+      color: white;
+      border-color: #1769aa;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 17px;
+      border: 1px solid #eee;
+      border-radius: 9px;
+      margin-bottom: 22px;
+      align-items: center;
+    }
+
+    .filters select,
+    .search-input {
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: white;
+      color: #333;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      outline: none;
+    }
+
+    .filters select:focus,
+    .search-input:focus {
+      border-color: #1769aa;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 400;
+      margin: 27px 0 15px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .metric-card {
+      border: 1px solid #eee;
+      border-radius: 9px;
+      padding: 20px;
+      background: #fff;
+      min-width: 0;
+    }
+
+    .metric-label {
+      color: #777;
+      font-size: 13px;
+      font-weight: 400;
+      margin-bottom: 13px;
+    }
+
+    .metric-value {
+      font-size: 29px;
+      font-weight: 500;
+      letter-spacing: -.7px;
+    }
+
+    .metric-description {
+      color: #888;
+      font-size: 12px;
+      font-weight: 400;
+      margin-top: 10px;
+    }
+
+    .metric-change {
+      color: #218653;
+      font-size: 12px;
+      font-weight: 400;
+      margin-top: 9px;
+    }
+
+    .metric-change.warning {
+      color: #b7791f;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 17px;
+      margin-top: 20px;
+    }
+
+    .panel {
+      border: 1px solid #eee;
+      border-radius: 9px;
+      padding: 20px;
+      background: #fff;
+      min-width: 0;
+    }
+
+    .panel h3 {
+      font-size: 15px;
+      font-weight: 400;
+      margin-bottom: 18px;
+    }
+
+    .chart-bars {
+      height: 190px;
+      display: flex;
+      align-items: end;
+      gap: 14px;
+      padding: 10px 5px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .bar-column {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bar {
+      width: 70%;
+      max-width: 45px;
+      min-height: 5px;
+      background: #80b6dc;
+      border-radius: 5px 5px 0 0;
+    }
+
+    .bar-label {
+      color: #888;
+      font-size: 11px;
+      font-weight: 400;
+      padding-bottom: 8px;
+    }
+
+    .legend {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+      color: #777;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    .legend span::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 6px;
+      background: #80b6dc;
+    }
+
+    .legend .legend-gray::before {
+      background: #d6d6d6;
+    }
+
+    .terminal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 19px;
+    }
+
+    .terminal-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .terminal-header span:last-child {
+      color: #777;
+    }
+
+    .progress {
+      width: 100%;
+      height: 8px;
+      background: #f0f0f0;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #3988bd;
+      border-radius: 20px;
+    }
+
+    .progress-fill.orange {
+      background: #d9a441;
+    }
+
+    .progress-fill.green {
+      background: #439c72;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .status-item {
+      border: 1px solid #eee;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .status-number {
+      font-size: 23px;
+      font-weight: 500;
+    }
+
+    .status-label {
+      font-size: 12px;
+      font-weight: 400;
+      color: #777;
+      margin-top: 7px;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+      background: #399b70;
+    }
+
+    .status-dot.orange {
+      background: #d9a441;
+    }
+
+    .status-dot.red {
+      background: #d75a5a;
+    }
+
+    .table-panel {
+      margin-top: 20px;
+      border: 1px solid #eee;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .table-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 19px;
+      flex-wrap: wrap;
+    }
+
+    .table-heading h3 {
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 750px;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    th, td {
+      padding: 14px 17px;
+      text-align: left;
+      border-top: 1px solid #eee;
+      font-weight: 400;
+    }
+
+    th {
+      color: #777;
+      background: #fafafa;
+      font-size: 12px;
+    }
+
+    td {
+      color: #333;
+    }
+
+    .tag {
+      display: inline-block;
+      border-radius: 20px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 400;
+      background: #e9f6ef;
+      color: #258052;
+    }
+
+    .tag.warning {
+      background: #fff4df;
+      color: #a66d12;
+    }
+
+    .tag.danger {
+      background: #fdecec;
+      color: #b83d3d;
+    }
+
+    .table-action {
+      border: none;
+      color: #1769aa;
+      background: none;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    .reports {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .report-item {
+      border: 1px solid #eee;
+      padding: 17px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .report-item strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .report-item small {
+      display: block;
+      color: #888;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    .report-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .switch {
+      width: 35px;
+      height: 19px;
+      appearance: none;
+      background: #ccc;
+      border-radius: 20px;
+      position: relative;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .switch::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: white;
+      transition: .2s;
+    }
+
+    .switch:checked {
+      background: #3988bd;
+    }
+
+    .switch:checked::before {
+      transform: translateX(16px);
+    }
+
+    .notice {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      color: #777;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    .notice strong {
+      font-weight: 400;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.4);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 550px;
+      padding: 25px;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .modal-content h2 {
+      font-size: 20px;
+      font-weight: 400;
+      margin-bottom: 15px;
+    }
+
+    .modal-content p {
+      font-size: 13px;
+      font-weight: 400;
+      color: #555;
+      margin: 10px 0;
+      line-height: 1.5;
+    }
+
+    .modal-content strong {
+      font-weight: 500;
+    }
+
+    .modal-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .empty-message {
+      padding: 25px;
+      text-align: center;
+      color: #888;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid #eee;
+      color: #999;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    @media (max-width: 1000px) {
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding-top: 75px;
+      }
+
+      .navbar {
+        height: 75px;
+        padding: 0 5%;
+      }
+
+      .logo-image {
+        width: 42px;
+        height: 42px;
+      }
+
+      .logo-text {
+        font-size: 23px;
+      }
+
+      .nav-menu {
+        gap: 12px;
+      }
+
+      .nav-link {
+        font-size: 12px;
+      }
+
+      .nav-link.hide-mobile {
+        display: none;
+      }
+
+      .container {
+        width: 92%;
+        margin-top: 25px;
+      }
+
+      .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .metric-card {
+        padding: 15px;
+      }
+
+      .metric-value {
+        font-size: 23px;
+      }
+
+      .status-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .reports {
+        grid-template-columns: 1fr;
+      }
+
+      .filters select {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+      }
+
+      .navbar,
+      .filters,
+      .page-heading button,
+      .modal-buttons {
+        display: none !important;
+      }
+
+      .modal {
+        position: static;
+        display: block;
+        background: white;
+      }
+
+      .modal-content {
+        max-width: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img
+        src="assets/img/Ícono de alcoholímetro azul con lectura 0.0.png"
+        alt="ALCOBLOCK"
+        class="logo-image"
+      >
+      <span class="logo-text">Alcoblock</span>
+    </a>
+
+    <nav class="nav-menu">
+      <a href="index.html" class="nav-link hide-mobile">Inicio</a>
+      <a href="#reportes" class="nav-link hide-mobile">Reportes</a>
+      <button class="nav-link" onclick="mostrarNotificaciones()">
+        Notificaciones <span>●</span>
+      </button>
+      <div class="user-avatar">A</div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <div class="page-heading">
+      <div>
+        <h1>Panel administrativo</h1>
+        <p class="subtitle">Gestión Humana y Seguridad Vial · ALCOBLOCK</p>
+      </div>
+
+      <button class="button primary" onclick="exportarCSV()">
+        Exportar registros
+      </button>
+    </div>
+
+    <section class="filters">
+      <select id="periodo" onchange="actualizarPanel()">
+        <option value="hoy">Hoy</option>
+        <option value="7" selected>Últimos 7 días</option>
+        <option value="30">Últimos 30 días</option>
+      </select>
+
+      <select id="terminal" onchange="actualizarPanel()">
+        <option value="todas">Todas las terminales</option>
+        <option value="norte">Terminal Norte</option>
+        <option value="sur">Terminal Sur</option>
+        <option value="centro">Terminal Centro</option>
+      </select>
+
+      <select id="turno" onchange="actualizarPanel()">
+        <option value="todos">Todos los turnos</option>
+        <option value="madrugada">Madrugada</option>
+        <option value="diurno">Diurno</option>
+        <option value="nocturno">Nocturno</option>
+      </select>
+    </section>
+
+    <h2 class="section-title">Indicadores generales</h2>
+
+    <section class="metrics">
+      <article class="metric-card">
+        <p class="metric-label">Pruebas preoperacionales</p>
+        <div class="metric-value" id="metricPruebas">428/432</div>
+        <p class="metric-change">↑ 2.4% frente al periodo anterior</p>
+        <p class="metric-description">Cobertura de pruebas programadas</p>
+      </article>
+
+      <article class="metric-card">
+        <p class="metric-label">Conductores aptos</p>
+        <div class="metric-value" id="metricAptos">99.1%</div>
+        <p class="metric-change">↑ 1.2% frente al periodo anterior</p>
+        <p class="metric-description">Resultado preventivo de 0.00 g/L</p>
+      </article>
+
+      <article class="metric-card">
+        <p class="metric-label">Tiempo promedio de despacho</p>
+        <div class="metric-value" id="metricTiempo">42 s</div>
+        <p class="metric-change">↓ 5 segundos frente al periodo anterior</p>
+        <p class="metric-description">Desde la prueba hasta la habilitación</p>
+      </article>
+
+      <article class="metric-card">
+        <p class="metric-label">Dispositivos conectados</p>
+        <div class="metric-value" id="metricDispositivos">18/20</div>
+        <p class="metric-change warning">2 requieren revisión</p>
+        <p class="metric-description">Estado de equipos IoT</p>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel">
+        <h3>Cumplimiento de pruebas</h3>
+
+        <div class="chart-bars" id="graficaBarras">
+          <div class="bar-column">
+            <div class="bar" style="height:72%"></div>
+            <span class="bar-label">Lun</span>
+          </div>
+          <div class="bar-column">
+            <div class="bar" style="height:85%"></div>
+            <span class="bar-label">Mar</span>
+          </div>
+          <div class="bar-column">
+            <div class="bar" style="height:65%"></div>
+            <span class="bar-label">Mié</span>
+          </div>
+          <div class="bar-column">
+            <div class="bar" style="height:92%"></div>
+            <span class="bar-label">Jue</span>
+          </div>
+          <div class="bar-column">
+            <div class="bar" style="height:78%"></div>
+            <span class="bar-label">Vie</span>
+          </div>
+          <div class="bar-column">
+            <div class="bar" style="height:88%"></div>
+            <span class="bar-label">Sáb</span>
+          </div>
+          <div class="bar-column">
+            <div class="bar" style="height:95%"></div>
+            <span class="bar-label">Dom</span>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span>Pruebas realizadas</span>
+          <span class="legend-gray">Meta programada</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>Cumplimiento por terminal</h3>
+
+        <div class="terminal-list">
+          <div>
+            <div class="terminal-header">
+              <span>Terminal Norte</span>
+              <span id="norteValor">98%</span>
+            </div>
+            <div class="progress">
+              <div class="progress-fill" id="norteBarra" style="width:98%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="terminal-header">
+              <span>Terminal Sur</span>
+              <span id="surValor">94%</span>
+            </div>
+            <div class="progress">
+              <div class="progress-fill green" id="surBarra" style="width:94%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="terminal-header">
+              <span>Terminal Centro</span>
+              <span id="centroValor">96%</span>
+            </div>
+            <div class="progress">
+              <div class="progress-fill orange" id="centroBarra" style="width:96%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <h2 class="section-title">Estado operativo</h2>
+
+    <section class="status-grid">
+      <article class="status-item">
+        <div class="status-number">428</div>
+        <p class="status-label"><span class="status-dot"></span>Conductores aptos</p>
+      </article>
+
+      <article class="status-item">
+        <div class="status-number">2</div>
+        <p class="status-label"><span class="status-dot orange"></span>En espera de repetición</p>
+      </article>
+
+      <article class="status-item">
+        <div class="status-number">1</div>
+        <p class="status-label"><span class="status-dot red"></span>Bloqueos preventivos</p>
+      </article>
+
+      <article class="status-item">
+        <div class="status-number">12</div>
+        <p class="status-label"><span class="status-dot"></span>Equipos disponibles</p>
+      </article>
+    </section>
+
+    <section class="table-panel">
+      <div class="table-heading">
+        <h3>Registro de pruebas recientes</h3>
+        <input
+          type="search"
+          class="search-input"
+          id="buscar"
+          placeholder="Buscar conductor o placa..."
+          oninput="filtrarTabla()"
+        >
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID de prueba</th>
+              <th>Conductor</th>
+              <th>Vehículo</th>
+              <th>Terminal</th>
+              <th>Resultado</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+
+          <tbody id="tablaRegistros">
+            <tr data-terminal="norte" data-turno="diurno">
+              <td>ALB-00125</td>
+              <td>Carlos Ramírez</td>
+              <td>ABC-123</td>
+              <td>Norte</td>
+              <td>0.00 g/L</td>
+              <td><span class="tag">Apto</span></td>
+              <td><button class="table-action" onclick="verRegistro(this)">Ver acta</button></td>
+            </tr>
+
+            <tr data-terminal="sur" data-turno="madrugada">
+              <td>ALB-00124</td>
+              <td>Andrés Torres</td>
+              <td>XYZ-456</td>
+              <td>Sur</td>
+              <td>0.02 g/L</td>
+              <td><span class="tag warning">Repetición</span></td>
+              <td><button class="table-action" onclick="verRegistro(this)">Ver acta</button></td>
+            </tr>
+
+            <tr data-terminal="centro" data-turno="nocturno">
+              <td>ALB-00123</td>
+              <td>Juan Pérez</td>
+              <td>DEF-789</td>
+              <td>Centro</td>
+              <td>0.05 g/L</td>
+              <td><span class="tag danger">Bloqueado</span></td>
+              <td><button class="table-action" onclick="verRegistro(this)">Ver acta</button></td>
+            </tr>
+
+            <tr data-terminal="norte" data-turno="diurno">
+              <td>ALB-00122</td>
+              <td>David Gómez</td>
+              <td>GHI-321</td>
+              <td>Norte</td>
+              <td>0.00 g/L</td>
+              <td><span class="tag">Apto</span></td>
+              <td><button class="table-action" onclick="verRegistro(this)">Ver acta</button></td>
+            </tr>
+
+            <tr data-terminal="sur" data-turno="nocturno">
+              <td>ALB-00121</td>
+              <td>Mateo Castillo</td>
+              <td>JKL-654</td>
+              <td>Sur</td>
+              <td>0.00 g/L</td>
+              <td><span class="tag">Apto</span></td>
+              <td><button class="table-action" onclick="verRegistro(this)">Ver acta</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="reportes">Reportes automatizados</h2>
+
+    <section class="reports">
+      <article class="report-item">
+        <div>
+          <strong>Reporte mensual PESV</strong>
+          <small>Resumen de cumplimiento y pruebas</small>
+        </div>
+        <div class="report-actions">
+          <input class="switch" type="checkbox" checked aria-label="Programar reporte PESV">
+          <button class="button" onclick="imprimirReporte('Reporte mensual PESV')">PDF</button>
+        </div>
+      </article>
+
+      <article class="report-item">
+        <div>
+          <strong>Despachos sin prueba</strong>
+          <small>Registro de omisiones detectadas</small>
+        </div>
+        <div class="report-actions">
+          <input class="switch" type="checkbox" checked aria-label="Programar reporte de omisiones">
+          <button class="button" onclick="exportarCSV()">CSV</button>
+        </div>
+      </article>
+
+      <article class="report-item">
+        <div>
+          <strong>Hallazgos positivos</strong>
+          <small>Registro de bloqueos preventivos</small>
+        </div>
+        <div class="report-actions">
+          <input class="switch" type="checkbox" aria-label="Programar reporte de hallazgos">
+          <button class="button" onclick="imprimirReporte('Registro de hallazgos positivos')">PDF</button>
+        </div>
+      </article>
+
+      <article class="report-item">
+        <div>
+          <strong>Control de calibración</strong>
+          <small>Estado de equipos y próximas revisiones</small>
+        </div>
+        <div class="report-actions">
+          <input class="switch" type="checkbox" checked aria-label="Programar reporte de calibración">
+          <button class="button" onclick="exportarCSV()">CSV</button>
+        </div>
+      </article>
+    </section>
+
+    <div class="notice">
+      <strong>Nota:</strong> Este panel utiliza información simulada con fines demostrativos.
+      Los resultados no representan mediciones reales ni sustituyen los registros oficiales
+      de los dispositivos ALCOBLOCK.
+    </div>
+
+  </main>
+
+  <footer>
+    ALCOBLOCK · Panel de administración · Datos demostrativos
+  </footer>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h2 id="modalTitulo">Detalle del registro</h2>
+      <div id="modalContenido"></div>
+      <div class="modal-buttons">
+        <button class="button" onclick="cerrarModal()">Cerrar</button>
+        <button class="button primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Datos simulados para los indicadores.
+    const datosSimulados = {
+      hoy: {
+        pruebas: "62/64",
+        aptos: "98.4%",
+        tiempo: "45 s",
+        dispositivos: "18/20"
+      },
+      7: {
+        pruebas: "428/432",
+        aptos: "99.1%",
+        tiempo: "42 s",
+        dispositivos: "18/20"
+      },
+      30: {
+        pruebas: "1820/1850",
+        aptos: "98.4%",
+        tiempo: "44 s",
+        dispositivos: "18/20"
+      }
+    };
+
+    function actualizarPanel() {
+      const periodo = document.getElementById("periodo").value;
+      const terminal = document.getElementById("terminal").value;
+      const turno = document.getElementById("turno").value;
+
+      const datos = datosSimulados[periodo];
+
+      document.getElementById("metricPruebas").textContent = datos.pruebas;
+      document.getElementById("metricAptos").textContent = datos.aptos;
+      document.getElementById("metricTiempo").textContent = datos.tiempo;
+      document.getElementById("metricDispositivos").textContent = datos.dispositivos;
+
+      // Filtrar los registros visibles según la terminal y el turno.
+      const filas = document.querySelectorAll("#tablaRegistros tr");
+
+      filas.forEach(fila => {
+        const coincideTerminal =
+          terminal === "todas" || fila.dataset.terminal === terminal;
+
+        const coincideTurno =
+          turno === "todos" || fila.dataset.turno === turno;
+
+        fila.dataset.filtro = coincideTerminal && coincideTurno ? "mostrar" : "ocultar";
+      });
+
+      filtrarTabla();
+    }
+
+    function filtrarTabla() {
+      const busqueda = document.getElementById("buscar").value.toLowerCase();
+      const filas = document.querySelectorAll("#tablaRegistros tr");
+
+      filas.forEach(fila => {
+        const coincideTexto = fila.textContent.toLowerCase().includes(busqueda);
+        const coincideFiltro = fila.dataset.filtro !== "ocultar";
+
+        fila.style.display = coincideTexto && coincideFiltro ? "" : "none";
+      });
+    }
+
+    function verRegistro(boton) {
+      const fila = boton.closest("tr");
+      const celdas = fila.querySelectorAll("td");
+
+      document.getElementById("modalTitulo").textContent = "Acta individual de medición";
+
+      document.getElementById("modalContenido").innerHTML = `
+        <p><strong>ID de prueba:</strong> ${celdas[0].textContent}</p>
+        <p><strong>Conductor:</strong> ${celdas[1].textContent}</p>
+        <p><strong>Vehículo:</strong> ${celdas[2].textContent}</p>
+        <p><strong>Terminal:</strong> ${celdas[3].textContent}</p>
+        <p><strong>Resultado:</strong> ${celdas[4].textContent}</p>
+        <p><strong>Estado:</strong> ${celdas[5].textContent.trim()}</p>
+        <p><strong>Evidencia:</strong> Registro demostrativo sin evidencia real adjunta.</p>
+      `;
+
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function cerrarModal() {
+      document.getElementById("modal").classList.remove("open");
+    }
+
+    function mostrarNotificaciones() {
+      document.getElementById("modalTitulo").textContent = "Centro de notificaciones";
+
+      document.getElementById("modalContenido").innerHTML = `
+        <p>• 2 dispositivos requieren revisión técnica.</p>
+        <p>• 1 bloqueo preventivo registrado en el periodo.</p>
+        <p>• 2 pruebas están pendientes de repetición.</p>
+        <p>• Próxima calibración programada para un equipo.</p>
+      `;
+
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function exportarCSV() {
+      const filas = document.querySelectorAll("#tablaRegistros tr");
+      const contenido = [
+        ["ID de prueba", "Conductor", "Vehículo", "Terminal", "Resultado", "Estado"]
+      ];
+
+      filas.forEach(fila => {
+        if (fila.style.display === "none") return;
+
+        const celdas = fila.querySelectorAll("td");
+        contenido.push([
+          celdas[0].textContent,
+          celdas[1].textContent,
+          celdas[2].textContent,
+          celdas[3].textContent,
+          celdas[4].textContent,
+          celdas[5].textContent.trim()
+        ]);
+      });
+
+      const csv = contenido.map(fila =>
+        fila.map(valor => `"${valor.replace(/"/g, '""')}"`).join(";")
+      ).join("\n");
+
+      const archivo = new Blob(["\uFEFF" + csv], {
+        type: "text/csv;charset=utf-8;"
+      });
+
+      const enlace = document.createElement("a");
+      enlace.href = URL.createObjectURL(archivo);
+      enlace.download = "registros_alcoblock.csv";
+      enlace.click();
+
+      URL.revokeObjectURL(enlace.href);
+    }
+
+    function imprimirReporte(titulo) {
+      document.getElementById("modalTitulo").textContent = titulo;
+
+      document.getElementById("modalContenido").innerHTML = `
+        <p><strong>ALCOBLOCK - Reporte demostrativo</strong></p>
+        <p>Fecha de generación: ${new Date().toLocaleDateString("es-CO")}</p>
+        <p>Este documento contiene información simulada para presentación del sistema.</p>
+        <p>Consulte los indicadores y registros del panel para visualizar los datos de ejemplo.</p>
+      `;
+
+      document.getElementById("modal").classList.add("open");
+    }
+
+    // Mostrar los datos iniciales.
+    actualizarPanel();
+  </script>
+
+</body>
+</html>
